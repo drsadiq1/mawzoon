@@ -2914,5 +2914,5 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
   addEventListener('load', check); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
 }
 
-</script><script>{const HOME="",here=location.origin+location.pathname.replace(/[^/]*$/,''),away=HOME&&HOME!==here&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(away)location.replace(HOME+'doctor');else mountDoctor(document.getElementById('app'),{api:Cloud(CFG.url,CFG.anon),base:here})}</script>
+</script><script>{const HOME="https://mawzoon.vercel.app/",here=location.origin+location.pathname.replace(/[^/]*$/,''),away=HOME&&HOME!==here&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(away)location.replace(HOME+'doctor');else mountDoctor(document.getElementById('app'),{api:Cloud(CFG.url,CFG.anon),base:here})}</script>
 </body></html>
