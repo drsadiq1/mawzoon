@@ -7,7 +7,7 @@ const DOC = {
   calm: { real2: 'Says the written dose is what is taken, but recorded less. Check which is right', basal: 'Glucose falls from bedtime to morning: long-acting dose not raised (overbasalization)', missed: 'Records less than the written dose: that dose was not raised', again2: 'Low twice in the week, at different times', floor: 'Dose below your lower limit', none: 'Problem at a time with no dose', top: 'Reached your maximum dose', stuck: 'Raised 3 times without improvement', ceiling: 'Reached the daily ceiling you set' }
 };
 function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone }) {
-  let D = null, P = new Map(), since = null, sel = null, form = null, q = '', flt = 'all', page = 0, err = '', timer = null, del = false, note = '', salt0 = '', bk = null;
+  let D = null, P = new Map(), since = null, sel = null, form = null, q = '', flt = 'all', page = 0, err = '', timer = null, del = false, note = '', salt0 = '', bk = null, inc = null, msg = '', up = false;
   const BKDAY = 'mawzoon_backup_at';
   const backupAge = () => { try { const t = +localStorage.getItem(BKDAY) || 0; return t ? dayNo(today()) - dayNo(dayOf(t)) : null; } catch (e) { return null; } };
   const dEn = s => new Date(dayNo(s) * DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), today = () => dayOf(now());
@@ -48,6 +48,7 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
     } else if (!salt) { if (pass.trim().length < 12) throw new Error('Use at least 12 characters, for example four words.'); salt0 = Box.rnd(16); D = await Box.doctor(pass, salt0); await api.init(salt0, D.auth); }
     else { salt0 = salt; D = await Box.doctor(pass, salt); }
     try { await load(); } catch (e) { D = null; throw e; }
+    up = true;
     timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
   }
   const refresh = async () => { if (!D) return; try { const n = await load(); err = ''; if (n && !form) draw(); } catch (e) { err = 'No connection. Showing the last data received.'; if (!form) draw(); } };
@@ -56,10 +57,34 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
   const link = p => `${base}#${p.code}${p.m.k}`;
   const qr = t => { const x = qrcode(0, 'M'); x.addData(t, 'Byte'); x.make(); return x.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); };
 
+  // ---- a plan that came from another tool on this computer (link.js). It only fills the form: Save stays with the doctor
+  const doseLine = d => [1, 2, 3, 0].filter(i => d[i]).map(i => `${DOC.ins[i]} ${d[i]}`).join(', ');
+  function take(x) {
+    const r = Link.read(x, now()); inc = null; err = r.err || ''; msg = ''; if (r.err) return draw();
+    const w = r.who, all = [...P.values()].filter(p => p.m), p = all.find(q => w.id && q.m.id === w.id) || (w.file && all.find(q => q.m.file === w.file && (!w.id || !q.m.id)));
+    del = false; q = ''; flt = 'all';
+    if (!p) { form = { nu: true, inc: r, twin: all.some(q => w.n && q.m.n === w.n) }; sel = null; draw(); return showForm(); }
+    const have = p.st?.dose || p.plan.start; sel = p.code; form = null;
+    if (r.doses && (JSON.stringify(r.doses) !== JSON.stringify(have) || r.drug.some((d, i) => d && d !== p.plan.drug[i]))) { form = { p, inc: r }; draw(); return showForm(); }
+    msg = r.doses ? `Already in Mawzoon with the same doses as ${r.from}. Nothing to change.` : `Already in Mawzoon. The doses in ${r.from} were not used, and nothing changed here. ${r.stop.join(' ')}`;
+    draw(); showForm();
+  }
+  const WAITING = 'A patient plan has arrived. It opens after the passphrase.';
+  const showForm = () => root.querySelector('.det')?.scrollIntoView({ block: 'nearest' });
+  function arrived(x) {
+    inc = x;
+    // still locked, or the list is still loading: never redrawn, so a half-typed passphrase stays. It opens after the list is in
+    if (!up) { const e = root.querySelector('#pa'); if (e) { e.textContent = WAITING; e.hidden = false; } return; }
+    if (!form) return take(x);
+    // a form is open with typing in it: never thrown away without asking, so the form is not redrawn, only a line is added above it
+    root.querySelector('.det .arr')?.remove(); root.querySelector('.det')?.insertAdjacentHTML('afterbegin', `<div class="ask arr"><p>A new patient plan has arrived. This form is not saved yet.</p><div class="row">${B('inc', 'Leave this form and open the new plan')}</div></div>`); showForm();
+  }
+
   const act = {
-    pick: c => { sel = c; form = null; del = false; draw(); root.querySelector('.det')?.scrollIntoView({ block: 'nearest' }); }, close: () => { sel = null; draw(); }, flt: v => { flt = flt === v ? 'all' : v; page = 0; draw(); }, page: v => { page = +v; draw(); },
-    add: () => { form = { nu: true }; sel = null; draw(); root.querySelector('#f_n').focus(); }, edit: () => { form = { p: P.get(sel) }; draw(); }, cancel: () => { form = null; draw(); },
-    save: saveForm, lock: () => { clearInterval(timer); D = null; P = new Map(); since = null; sel = form = null; draw(); }, refresh,
+    inc: () => { if (inc) take(inc); },
+    pick: c => { sel = c; form = null; del = false; msg = ''; draw(); root.querySelector('.det')?.scrollIntoView({ block: 'nearest' }); }, close: () => { sel = null; msg = ''; draw(); }, flt: v => { flt = flt === v ? 'all' : v; page = 0; draw(); }, page: v => { page = +v; draw(); },
+    add: () => { form = { nu: true }; sel = null; draw(); root.querySelector('#f_n').focus(); }, edit: () => { form = { p: P.get(sel) }; draw(); }, cancel: () => { form = null; if (inc) return take(inc); draw(); },
+    save: saveForm, lock: () => { clearInterval(timer); D = null; up = false; P = new Map(); since = null; sel = form = inc = null; msg = ''; draw(); }, refresh,
     pause: async () => { const p = P.get(sel); await write(p.code, p.m, { ...p.plan, pause: !p.plan.pause }); draw(); },
     copy: () => navigator.clipboard?.writeText(link(P.get(sel))).then(() => { note = 'Link copied'; draw(); note = ''; }).catch(() => {}),
     del: async () => { if (!del) { del = true; return draw(); } await api.del(D.auth, sel); P.delete(sel); sel = null; del = false; draw(); },
@@ -90,22 +115,40 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
     if (cap && cap < st.reduce((a, b) => a + b, 0)) { er.textContent = 'The maximum is below the doses you entered. Check it.'; return; }
     const same = old && !g('f_new').checked, plan = { ...(same ? old.plan : {}), av: APPV, n, pv: same ? old.plan.pv : now(), mode: same ? old.plan.mode : mode, drug: [g('f_b').value, g('f_r').value], start: same ? old.plan.start : st, lv: same ? old.plan.lv : lv, max: +g('f_mx').value, pace: g('f_pc').value, kg, cap, confirm: g('f_cf').checked, pin: g('f_pn').checked ? id.slice(-4) : '', note: g('f_t').value.trim(), pause: same ? !!old.plan.pause : false };
     if (same && (JSON.stringify(st) !== JSON.stringify(old.st?.dose || old.plan.start) || mode !== old.plan.mode || (mode === 'corr' && lv !== old.plan.lv))) { er.textContent = 'You changed the doses or the plan type. Tick "Start again from these doses" to send them.'; return; }
-    try { const code = old?.code || Box.rnd(16); await write(code, { ...(old?.m || {}), n, id, k: old?.m.k || Box.rnd(16), w: kg, a: taken, x: frail }, plan); form = null; sel = code; draw(); } catch (e) { er.textContent = 'Not saved: ' + e.message; }
+    try { const code = old?.code || Box.rnd(16); await write(code, { ...(old?.m || {}), ...(form.inc?.who.file ? { file: form.inc.who.file } : {}), n, id, k: old?.m.k || Box.rnd(16), w: kg, a: taken, x: frail }, plan); form = null; sel = code; msg = ''; if (inc) return take(inc); draw(); } catch (e) { er.textContent = 'Not saved: ' + e.message; }
   }
 
   function vForm() {
-    const p = form.p, l = p?.plan, d = p?.st?.dose || l?.start || ['', '', '', '']; 
+    const p = form.p, x = form.inc, w = x?.who, have = p && (p.st?.dose || p.plan.start), d = x?.doses || have || ['', '', '', ''];
+    const l = x ? { ...p?.plan, drug: [0, 1].map(i => x.drug[i] || p?.plan.drug[i]), mode: p?.plan.mode || (x.doses && !x.drug[1] ? 'basic' : 'corr') } : p?.plan;
+    // ticked for the doctor only when the other tool gives the reason, and the reason is shown beside it
+    const why = !p && w ? [w.age >= R.link.older && `age ${w.age}`, w.egfr && w.egfr < R.link.egfr && `eGFR ${w.egfr}`, w.lows && 'recent lows'].filter(Boolean).join(', ') : '';
     const F = (id, lab, v, x = '') => `<label for="${id}">${lab}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`, S = (id, lab, o, v) => `<label for="${id}">${lab}<select id="${id}">${o.map(([a, b]) => `<option value="${a}" ${a === v ? 'selected' : ''}>${b}</option>`).join('')}</select></label>`;
-    return `<section class="det"><h2>${p ? 'Edit patient' : 'Add a patient'}</h2><div class="g2">${F('f_n', 'Full name (three parts)', p?.m.n || '', 'dir="rtl"')}${F('f_id', 'National ID', p?.m.id || '', 'inputmode="numeric" maxlength="10"')}</div>
+    return `<section class="det"><h2>${p ? 'Edit patient' : 'Add a patient'}</h2>${x ? vInc(x, p, have) : ''}<div class="g2">${F('f_n', 'Full name (three parts)', p?.m.n || w?.n || '', 'dir="auto"')}${F('f_id', 'National ID', p?.m.id || w?.id || '', 'inputmode="numeric" maxlength="10"')}</div>
       <h3>Current doses, units</h3><div class="g4">${[1, 2, 3, 0].map(i => F('f_d' + i, DOC.ins[i], d[i], 'inputmode="numeric" maxlength="3"')).join('')}</div>
       <div class="g2">${S('f_r', 'Meal insulin', DOC.meal.map(x => [x, x]), l?.drug[1])}${S('f_b', 'Bedtime insulin', DOC.basal.map(x => [x, x]), l?.drug[0])}
-      ${S('f_m', 'Plan type', [['corr', 'Before meals, with correction'], ['basic', 'Fasting and 2 h after meals']], l?.mode)}${S('f_mx', 'Dose increases allowed in one week', [['3', 'Up to 3'], ['2', 'Up to 2'], ['1', 'One only']], String(l?.max || 3))}${S('f_pc', 'Pace after a low', [['care', 'Careful: waits a week after two lows, ignores one-off snacks'], ['fast', 'Faster: only the week of the low']], l?.pace === 'fast' ? 'fast' : 'care')}${F('f_w', 'Weight, kg', p?.m.w || '', 'inputmode="numeric" maxlength="3"')}${F('f_cap', 'Absolute maximum, total units a day', l?.cap || '', 'inputmode="numeric" maxlength="3"')}${S('f_lv', 'Correction, units per 50 above target', [['', 'Use the suggestion'], ...R.levels.map(x => [String(x[1]), String(x[1])])], l?.lv ? String(l.lv) : '')}</div>
-      <label class="ck"><input type="checkbox" id="f_a" ${p?.m.a === false ? '' : 'checked'}> Takes the prescribed doses regularly</label><label class="ck"><input type="checkbox" id="f_x" ${p?.m.x ? 'checked' : ''}> Older or frail, eGFR under 45, or recent lows</label><p id="f_s" class="hint"></p>
+      ${S('f_m', 'Plan type', [['corr', 'Before meals, with correction'], ['basic', 'Fasting and 2 h after meals']], l?.mode)}${S('f_mx', 'Dose increases allowed in one week', [['3', 'Up to 3'], ['2', 'Up to 2'], ['1', 'One only']], String(l?.max || 3))}${S('f_pc', 'Pace after a low', [['care', 'Careful: waits a week after two lows, ignores one-off snacks'], ['fast', 'Faster: only the week of the low']], l?.pace === 'fast' ? 'fast' : 'care')}${F('f_w', 'Weight, kg', p?.m.w || w?.kg || '', 'inputmode="numeric" maxlength="3"')}${F('f_cap', 'Absolute maximum, total units a day', l?.cap || '', 'inputmode="numeric" maxlength="3"')}${S('f_lv', 'Correction, units per 50 above target', [['', 'Use the suggestion'], ...R.levels.map(x => [String(x[1]), String(x[1])])], l?.lv ? String(l.lv) : '')}</div>
+      <label class="ck"><input type="checkbox" id="f_a" ${p?.m.a === false ? '' : 'checked'}> Takes the prescribed doses regularly</label><label class="ck"><input type="checkbox" id="f_x" ${p?.m.x || why ? 'checked' : ''}> Older or frail, eGFR under 45, or recent lows${why ? ` <b>(ticked from ${esc(x.from)}: ${esc(why)})</b>` : ''}</label><p id="f_s" class="hint"></p>
       <label for="f_t">Your words to the patient (optional, Arabic)<textarea id="f_t" rows="2" dir="rtl">${esc(l?.note || '')}</textarea></label>
-      <label class="ck"><input type="checkbox" id="f_pn" ${l && l.pin === '' ? '' : 'checked'}> Ask the patient for the last 4 digits of the national ID when the link is opened on a new phone.</label>
-      <label class="ck"><input type="checkbox" id="f_cf" ${l && l.confirm === false ? '' : 'checked'}> Every dose change waits for my approval. Leave it on until this patient's suggestions have matched your own decisions for a few weeks.</label>
+      <label class="ck"><input type="checkbox" id="f_pn" ${p && l.pin === '' ? '' : 'checked'}> Ask the patient for the last 4 digits of the national ID when the link is opened on a new phone.</label>
+      <label class="ck"><input type="checkbox" id="f_cf" ${p && l.confirm === false ? '' : 'checked'}> Every dose change waits for my approval. Leave it on until this patient's suggestions have matched your own decisions for a few weeks.</label>
       ${p ? '<label class="ck"><input type="checkbox" id="f_new"> Start again from these doses. New limits are set around them and the patient begins a new week.</label>' : '<input type="checkbox" id="f_new" checked hidden>'}
       <p id="f_e" role="alert"></p><div class="row">${B('save', p ? 'Save' : 'Save and show the barcode', '', 'go')}${B('cancel', 'Cancel')}</div></section>`;
+  }
+  // what came from the other tool, in its own words, above the numbers it became
+  function vInc(x, p, have) {
+    const n = x.saved ? dayNo(today()) - dayNo(dayOf(x.saved)) : 0, w = x.who, lines = [...x.note];
+    if (n > 0) lines.push(`Last saved in ${x.from} ${n === 1 ? 'yesterday' : `${n} days ago`}. Check that it is still the plan.`);
+    if (w.type && !/^(type 1|lada|gestational)$/i.test(w.type)) lines.push(`${w.type} diabetes. The rules in Mawzoon were reviewed for type 1.`);
+    const not = [w.age && w.age < R.link.child && `age ${w.age}`, w.unaware && 'does not feel lows', w.egfr && w.egfr < R.link.dialysis && `eGFR ${w.egfr}`].filter(Boolean);
+    if (not.length) lines.push(`Mawzoon is not meant for this patient as recorded: ${not.join(', ')}. The decision is yours.`);
+    if (!p && !w.id) lines.push('The national ID did not arrive. Type it below.');
+    if (!p && w.n && !/[\u0600-\u06FF]/.test(w.n)) lines.push('The name is in English letters. The patient sees it like this, change it if you like.');
+    if (form.twin) lines.push('A patient with the same name is already on the list.');
+    return `<div class="ask inc" role="status"><h3>${x.doses ? `From ${esc(x.from)}. Check the doses, then save` : `From ${esc(x.from)}: the doses were not filled in`}</h3>${x.stop.map(t => `<p class="er">${esc(t)}</p>`).join('')}
+      ${x.text.length ? `<p>Written in ${esc(x.from)}:</p><ul>${x.text.map(t => `<li dir="ltr">${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${p ? `<p>In Mawzoon now: <b>${doseLine(have)}</b> (${esc(p.plan.drug.join(', '))})<br>From ${esc(x.from)}: <b>${doseLine(x.doses)}</b> (${esc(x.drug.filter(Boolean).join(', '))})</p><p>${JSON.stringify(have) === JSON.stringify(x.doses) ? 'Only the insulin is different, the units are the same. Save sends the new name to the patient.' : 'Mawzoon may have changed the doses since that plan was written. To send the doses below to the patient, tick "Start again from these doses". To keep the present ones, press Cancel.'}</p>` : ''}
+      ${lines.map(t => `<p class="hint">${esc(t)}</p>`).join('')}</div>`;
   }
   // the suggested correction, redrawn as the doses, weight and adherence are typed
   function hint() {
@@ -118,7 +161,7 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
   function vDet() {
     const p = P.get(sel); if (!p) return ''; if (p.bad) return '<section class="det"><p>This record cannot be opened with this passphrase.</p></section>';
     const s = p.st, x = status(p), C = DOC.col[p.plan.mode], w = s?.wk, z = w ? Rule.stats(p.plan, w) : null, dose = s?.dose || p.plan.start;
-    return `<section class="det"><div class="hd"><div><h2 dir="auto">${esc(p.m.n)}</h2><p>${esc(p.m.id)}</p></div>${B('close', 'Close')}</div><p class="st ${x.g}">${esc(x.t)}</p>
+    return `<section class="det"><div class="hd"><div><h2 dir="auto">${esc(p.m.n)}</h2><p>${esc(p.m.id)}</p></div>${B('close', 'Close')}</div>${msg ? `<p class="ask" role="status">${esc(msg)}</p>` : ''}<p class="st ${x.g}">${esc(x.t)}</p>
       <div class="ds">${[1, 2, 3, 0].filter(i => p.plan.start[i]).map(i => `<div><span>${DOC.ins[i]}</span><b>${dose[i]}</b><small>${dose[i] !== p.plan.start[i] ? `your dose ${p.plan.start[i]}, ` : ''}max ${Rule.ladder(i, p.plan.start[i]).at(-1)}</small></div>`).join('')}</div>
       <p class="hint">${(c => (c < Infinity ? `Daily ceiling ${c} units; ${dose.reduce((a, b) => a + b, 0)} now.` : 'No daily ceiling for this patient. Add the weight or a maximum in Edit.'))(Rule.capTDD(p.plan))} The tool never goes above it, whatever the readings say.${(t => (t && p.m.w ? ` Long-acting ${dose[0]} units: ${Math.round(100 * dose[0] / t)}% of the daily total, ${(dose[0] / p.m.w).toFixed(2)} units/kg.` : ''))(dose.reduce((a, b) => a + b, 0))}</p>
       <p class="hint">Pace after a low: ${p.plan.pace === 'fast' ? '<b>faster</b>. Only the week of the low holds, the full share of the correction moves, and the middle day of the week is believed. Quicker to target, more lows.' : '<b>careful</b> (default). Two lows in two weeks hold the next week too, less of the correction moves after a low, and a rise is believed only when it repeats on most days of the week, so an uncovered snack does not buy a permanent raise.'} The floor, the ceiling and the ketone rules are the same either way.</p>
@@ -134,9 +177,9 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
   }
   function draw() {
     if (!D) {
-      root.innerHTML = `<div class="doc" dir="ltr" lang="en"><form class="login"><h1>Mawzoon</h1><p>The passphrase opens the names and readings on this computer. It is not stored anywhere and cannot be recovered, so keep a written copy in a safe place.</p><label for="pp">Passphrase<input id="pp" type="password" autocomplete="current-password"></label><p id="pe" role="alert"></p><button class="go">Open</button>
+      root.innerHTML = `<div class="doc" dir="ltr" lang="en"><form class="login"><h1>Mawzoon</h1><p>The passphrase opens the names and readings on this computer. It is not stored anywhere and cannot be recovered, so keep a written copy in a safe place.</p><p class="ask" role="status" id="pa" ${inc ? '' : 'hidden'}>${inc ? WAITING : ''}</p><label for="pp">Passphrase<input id="pp" type="password" autocomplete="current-password"></label><p id="pe" role="alert"></p><button class="go">Open</button>
         <details class="rst"><summary>Restore from a backup file</summary><p class="hint">Use this on a new, empty database: pick the backup file, then type the passphrase it was made with. The patients, their plans and their barcodes come back exactly as they were.</p><input id="bkl" type="file" accept=".json,application/json"><p id="bn" class="hint"></p></details></form></div>`;
-      root.querySelector('form').onsubmit = async e => { e.preventDefault(); const b = root.querySelector('.go'), m = root.querySelector('#pe'); b.disabled = true; b.textContent = 'Opening'; try { await login(root.querySelector('#pp').value, bk); bk = null; draw(); } catch (x) { m.textContent = /wrong/.test(x.message) ? 'Wrong passphrase.' : x.message; b.disabled = false; b.textContent = 'Open'; } }; return;
+      root.querySelector('form').onsubmit = async e => { e.preventDefault(); const b = root.querySelector('.go'), m = root.querySelector('#pe'); b.disabled = true; b.textContent = 'Opening'; try { await login(root.querySelector('#pp').value, bk); bk = null; if (inc) take(inc); else draw(); } catch (x) { m.textContent = /wrong/.test(x.message) ? 'Wrong passphrase.' : x.message; b.disabled = false; b.textContent = 'Open'; } }; return;
     }
     const all = [...P.values()].filter(p => !p.bad).map(p => ({ p, x: status(p), l: last(p) })), cnt = g => all.filter(a => a.x.g === g).length, nq = digits(q), tq = q.trim();
     const rows = all.filter(a => (flt === 'all' || a.x.g === flt) && (!tq || a.p.m.n.includes(tq) || (nq && a.p.m.id.includes(nq)))).sort((a, b) => a.x.r - b.x.r || b.l - a.l), N = 50, pages = Math.max(1, Math.ceil(rows.length / N)); page = Math.min(page, pages - 1);
@@ -159,5 +202,5 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
     err = ''; try { await act.restore(); } catch (x) { err = 'Not restored: ' + x.message; draw(); }
   });
   root.addEventListener('input', e => { if (e.target.id === 'dq') { q = e.target.value; page = 0; draw(); } else if (form) hint(); });
-  draw(); return { login, draw, refresh, act, P, status, inT, write, get since() { return since; } };
+  draw(); if (!preview) Link.listen(arrived); return { login, draw, arrived, refresh, act, P, status, inT, write, get since() { return since; } };
 }

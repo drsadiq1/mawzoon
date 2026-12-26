@@ -35,10 +35,13 @@ const R = {
   // new: the tool believes the climb that repeats on most days instead of the middle day of the week. Measured in
   // tests/sim5.js over 700 patients and seven snacking patterns: lows on snack-free days 11.4 -> 8.0 per 1000 readings,
   // and under 54 there 3.7 -> 2.6, at the cost of about 2 mg/dL on the average. 'fast' keeps the middle day.
-  riseQ: { care: .25, fast: .5 }
+  riseQ: { care: .25, fast: .5 },
+  // a plan that arrives from Raqeem ticks "older or frail" by itself from these, which only makes the suggested correction smaller.
+  // under 18, or an eGFR under 15, only writes a warning: SPEC.md section 2 leaves children and dialysis out
+  link: { older: 65, egfr: 45, child: 18, dialysis: 15 }
 };
 // نسخة الأداة. تتغير مع كل تحديث يُرفع، ويُكتب الرقم في app/version.json، فتعرف الصفحة المفتوحة في جوال المريض أن فيه أحدث منها
-const APPV = '1.0.0';
+const APPV = '1.1.0';
 const DAY = 864e5;
 const dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dayNo = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / DAY); };
