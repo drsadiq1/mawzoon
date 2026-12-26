@@ -78,6 +78,11 @@ const txt = p => p.textContent('#phone .main').then(t => t.replace(/\s+/g, ' ').
   g = await txt(p);
   ok(/15 جرام/.test(g) && /الشوكولاتة/.test(g), 'the low card says 15 grams, and that chocolate is not one of them');
 
+  // ---- the visit summary: one press, the dashboard shows it and it has no name in it
+  await p.click('#bd'); await p.waitForSelector('.kp'); await p.click('.lst >> text=نورة سالم التجريبي'); await p.click('[data-a=visit]'); await p.waitForSelector('.vis pre');
+  g = await p.textContent('.vis pre'); ok(/Prescribed at start: Lantus/.test(g) && /SMBG/.test(g) && /Adherence/.test(g) && !/نورة|undefined|NaN|null/.test(g), 'the visit summary: ' + g);
+  await p.click('.lst >> text=مريم جاسم التجريبي'); ok(await p.locator('.vis').count() === 0, 'and it does not stay on the screen of another patient');
+
   ok(errs.length === 0, 'no page errors: ' + errs.join(' | '));
   console.log(`${n - f} of ${n} passed`); await b.close(); process.exit(f ? 1 : 0);
 })();

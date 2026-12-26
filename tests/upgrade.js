@@ -50,7 +50,7 @@ const OLD = 'http://localhost:8105', NEW = 'http://localhost:8106', PASS = 'four
   ok(await e.evaluate(() => !!window.__keptNewField), 'the field only the newer version knows survived a save made on the old page');
 
   // ---- شريط التحديث: صفحة قديمة ما زالت مفتوحة في الجوال، والموقع عليه نسخة أحدث
-  await p.route('**/version.json*', r => r.fulfill({ status: 200, body: '{"v":"1.1.0"}' }));
+  await p.route('**/version.json*', r => r.fulfill({ status: 200, body: '{"v":"9.9.9"}' }));
   await p.reload(); await p.waitForSelector('.ds'); await p.waitForTimeout(1200);
   ok(await p.locator('.upb').count() === 1, 'the old page offers the update');
   ok(await q.locator('.upb').count() === 0, 'and the up-to-date page does not');

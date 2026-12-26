@@ -64,7 +64,7 @@ function mountPatient(root, { api, code, key, now = Date.now, preview = false, s
   const nextStart = () => (nDay() < R.days && nDay() >= 0 ? addDays(today(), 1) : today());
   function close(k, x = {}) {
     const s = st.wk ? Rule.stats(plan, st.wk) : { hi: [0, 0, 0, 0], lo: [0, 0, 0, 0], n: [0, 0, 0, 0], cd: [0, 0, 0, 0], cu: [0, 0, 0, 0], ok: 0, all: 0 };
-    st.hist.push({ k, s: st.wk?.s || today(), e: today(), dose: [...st.dose], hi: s.hi, lo: s.lo, cd: s.cd, cu: s.cu, ok: s.ok, all: s.all, sum: s.sum || 0, ...x }); st.hist = st.hist.slice(-60);
+    st.hist.push({ k, s: st.wk?.s || today(), e: today(), dose: [...st.dose], hi: s.hi, lo: s.lo, cd: s.cd, cu: s.cu, ok: s.ok, all: s.all, sum: s.sum || 0, xh: s.xh || 0, ...x }); st.hist = st.hist.slice(-60);
     (x.ch || []).forEach(q => { st.dose[q.i] = q.to; }); off = {}; st.ask = null; st.good = k === 'ok' ? st.good + 1 : 0;
     const from = nextStart(); st.wk = null; checks = {}; edit = null;
     if (st.good >= R.goodWeeks) st.rest = addDays(today(), R.restDays); else st.wk = { s: from, r: {}, low: [] };

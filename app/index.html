@@ -49,6 +49,8 @@ table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto}.sr{position:a
 .ask{background:var(--peach);border-radius:12px;padding:12px 14px;margin:14px 0}
 
 .rst{margin-top:6px}.rst summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.rst input[type=file]{border:0;padding:0}
+.vis pre{white-space:pre-wrap;font:15px/1.55 "IBM Plex Sans","Segoe UI",sans-serif;background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0 0;user-select:all}
+.inc ul{margin:4px 0;padding-inline-start:22px}.inc h3{margin-top:0}.inc p{margin-top:6px}
 
 /* ---- الشكل: يُقرأ بعد ما فوقه فيغلبه، ولا يمس أي سطر من المنطق المختبر.
    أربعة أشياء: حجم خط يختاره المريض، هدوء أكثر في المسافات والتباين، جدول أسبوع أوضح على الجوال، وصفحة تُطبع فعلًا. */
@@ -165,10 +167,13 @@ const R = {
   // new: the tool believes the climb that repeats on most days instead of the middle day of the week. Measured in
   // tests/sim5.js over 700 patients and seven snacking patterns: lows on snack-free days 11.4 -> 8.0 per 1000 readings,
   // and under 54 there 3.7 -> 2.6, at the cost of about 2 mg/dL on the average. 'fast' keeps the middle day.
-  riseQ: { care: .25, fast: .5 }
+  riseQ: { care: .25, fast: .5 },
+  // a plan that arrives from Raqeem ticks "older or frail" by itself from these, which only makes the suggested correction smaller.
+  // under 18, or an eGFR under 15, only writes a warning: SPEC.md section 2 leaves children and dialysis out
+  link: { older: 65, egfr: 45, child: 18, dialysis: 15 }
 };
 // نسخة الأداة. تتغير مع كل تحديث يُرفع، ويُكتب الرقم في app/version.json، فتعرف الصفحة المفتوحة في جوال المريض أن فيه أحدث منها
-const APPV = '1.0.0';
+const APPV = '1.1.0';
 const DAY = 864e5;
 const dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dayNo = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / DAY); };
@@ -219,12 +224,12 @@ const Rule = {
     const row = R.rows.filter(g => v >= g).length - 1, u = Rule.units(plan.lv, row); return u || row === 3 ? { u, call: row === 3 } : null;
   },
   stats(plan, wk) {
-    const s = { hi: [0, 0, 0, 0], lo: [0, 0, 0, 0], n: [0, 0, 0, 0], cd: [0, 0, 0, 0], cu: [0, 0, 0, 0], v: [[], [], [], []], x: [0, 0, 0, 0], ok: 0, all: 0, sum: 0, dn: [0, 0, 0, 0], ds: [0, 0, 0, 0] };
+    const s = { hi: [0, 0, 0, 0], lo: [0, 0, 0, 0], n: [0, 0, 0, 0], cd: [0, 0, 0, 0], cu: [0, 0, 0, 0], v: [[], [], [], []], x: [0, 0, 0, 0], ok: 0, all: 0, sum: 0, dn: [0, 0, 0, 0], ds: [0, 0, 0, 0], xh: 0 };
     for (const [k, x] of Object.entries(wk?.r || {})) {
       if (x.v == null) continue; const c = +k.split('-')[1], z = Rule.kind(plan.mode, c, x.v);
       s.n[c]++; s.all++; s.sum += x.v; s.v[c].push(x.v);
       // a reading the patient marked as an unusual day (sport, illness, different food, steroids) is not counted as a high, but a low on it still counts
-      if (x.x) { s.x[c]++; if (z === 'l') s.lo[c]++; else s.ok++; } else if (z === 'h') s.hi[c]++; else if (z === 'l') s.lo[c]++; else s.ok++;
+      if (x.x) { s.x[c]++; if (z === 'l') s.lo[c]++; else { s.ok++; if (z === 'h') s.xh++; } } else if (z === 'h') s.hi[c]++; else if (z === 'l') s.lo[c]++; else s.ok++;
       if (x.u) { s.cd[c]++; s.cu[c] += x.u; }
       if (x.d != null) { const i = (c + 1) % 4; s.dn[i]++; s.ds[i] += Math.max(0, x.d - (x.u || 0)); }   // the fixed part of what was really injected, the correction taken off
     } return s;
@@ -320,6 +325,26 @@ const Rule = {
     if (W.length && now) return { a: mk(W[0].sum, W[0].all, W[0].ok), b: mk(now.sum, now.all, now.ok), la: 'week', w: W.length + (now === cur ? 1 : 0) };
     const r = Object.entries(st.wk?.r || {}).filter(([, x]) => x.v != null).map(([k, x]) => ({ d: +k[0], ok: Rule.kind(plan.mode, +k[2], x.v) === 'ok', v: x.v })), part = f => { const p = r.filter(f); return p.length >= 6 ? mk(p.reduce((q, x) => q + x.v, 0), p.length, p.filter(x => x.ok).length) : null; };
     const D = Math.max(-1, ...r.map(x => x.d)); if (D < 5) return null; const a = part(x => x.d < 3), b = part(x => x.d > D - 3); return a && b ? { a, b, la: 'days' } : null;
+  },
+  // everything a visit summary needs, in numbers and without words. It starts where the doctor last wrote the doses (plan.base), or
+  // from the first record when the patient is older than that field. A high on an unusual day is not "in target" here: this goes to a medical file
+  visit(plan, st, t) {
+    const B = plan.base, day0 = B ? dayOf(B.t) : '', live = st && st.pv === plan.pv, hist = (st?.hist || []).filter(h => !B || h.k !== 'doc' && h.s >= day0), wk = live ? st.wk : null;
+    const past = hist.filter(h => h.k !== 'doc' && (h.all || h.s !== h.e)).map(h => {
+      const d = Math.min(R.days, dayNo(h.e) - dayNo(h.s) + (h.k === 'down' ? 0 : 1));       // a week cut short by a low ends in the middle of a day
+      return { s: h.s, all: h.all, sum: h.sum || 0, ok: h.ok - (h.xh || 0), want: Math.max(h.all, 4 * d) };
+    });
+    const c = Rule.stats(plan, wk), n = wk ? Math.max(0, dayNo(dayOf(t)) - dayNo(wk.s)) : 0, today = Object.entries(wk?.r || {}).filter(([k, x]) => +k[0] === n && x.v != null).length;
+    const W = wk && (n || c.all) ? [...past, { s: wk.s, all: c.all, sum: c.sum, ok: c.ok - c.xh, want: Math.max(c.all, 4 * Math.min(R.days, n) + (n < R.days ? today : 0)) }] : past;
+    const add = k => W.reduce((a, w) => a + w[k], 0), mk = w => ({ s: w.s, avg: Math.round(w.sum / w.all), pct: Math.round(100 * w.ok / w.all), n: w.all }), full = W.filter(w => w.all >= 14 && w.sum), any = add('all');
+    const lows = (st?.lows || []).filter(l => !B || l.t >= B.t), val = lows.map(l => l.v).filter(v => v != null), first = B ? null : (st?.hist || [])[0];
+    const last = Math.max(0, ...Object.values(wk?.r || {}).filter(x => x.v != null).map(x => x.t)), lastPast = past.filter(w => w.all).length ? hist.filter(h => h.all).at(-1).e : '';
+    return {
+      from: day0 || first?.s || wk?.s || '', start: B?.d || first?.dose || plan.start, drug0: B?.drug || plan.drug, now: live ? st.dose : plan.start, drug: plan.drug,
+      a: full.length > 1 ? mk(full[0]) : null, b: full.length ? mk(full.at(-1)) : any ? mk({ s: W[0].s, all: any, sum: add('sum'), ok: add('ok') }) : null,
+      lows: { n: lows.length, very: val.filter(v => v < R.veryLow).length, blank: lows.length - val.length, min: val.length ? Math.min(...val) : null, last: lows.length ? dayOf(Math.max(...lows.map(l => l.t))) : '' },
+      got: any, want: add('want'), last: last ? dayOf(last) : lastPast, short: wk ? [1, 2, 3, 0].filter(i => st.dose[i] && Rule.short(st, c, i)) : []
+    };
   },
   // a reading under 70: cause is 'known', 'no' or 'corr' (after a correction dose)
   low(plan, st, i, v, cause, t, severe) {
@@ -492,7 +517,7 @@ function mountPatient(root, { api, code, key, now = Date.now, preview = false, s
   const nextStart = () => (nDay() < R.days && nDay() >= 0 ? addDays(today(), 1) : today());
   function close(k, x = {}) {
     const s = st.wk ? Rule.stats(plan, st.wk) : { hi: [0, 0, 0, 0], lo: [0, 0, 0, 0], n: [0, 0, 0, 0], cd: [0, 0, 0, 0], cu: [0, 0, 0, 0], ok: 0, all: 0 };
-    st.hist.push({ k, s: st.wk?.s || today(), e: today(), dose: [...st.dose], hi: s.hi, lo: s.lo, cd: s.cd, cu: s.cu, ok: s.ok, all: s.all, sum: s.sum || 0, ...x }); st.hist = st.hist.slice(-60);
+    st.hist.push({ k, s: st.wk?.s || today(), e: today(), dose: [...st.dose], hi: s.hi, lo: s.lo, cd: s.cd, cu: s.cu, ok: s.ok, all: s.all, sum: s.sum || 0, xh: s.xh || 0, ...x }); st.hist = st.hist.slice(-60);
     (x.ch || []).forEach(q => { st.dose[q.i] = q.to; }); off = {}; st.ask = null; st.good = k === 'ok' ? st.good + 1 : 0;
     const from = nextStart(); st.wk = null; checks = {}; edit = null;
     if (st.good >= R.goodWeeks) st.rest = addDays(today(), R.restDays); else st.wk = { s: from, r: {}, low: [] };

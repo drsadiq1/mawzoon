@@ -166,3 +166,38 @@ console.log(`${n - f} of ${n} passed`);
   eq([Rule.rises(P('corr', { pace: 'care' }), real, [22, 8, 10, 10]).m[3], Rule.rises(P('corr', { pace: 'fast' }), real, [22, 8, 10, 10]).m[3]], [90, 90], 'a climb that is there every day is believed by both paces');
   console.log(`${n - f} of ${n} passed`);
 }
+
+// ---- a plan that arrives from Raqeem (link.js, LINK.md): read exactly, or not at all
+{
+  const Link = require('../src/link.js'), T = 1.8e12;
+  const good = (o = {}) => ({ fmt: 'mawzoon-link', v: 1, from: 'Raqeem', saved: T - 1000, patient: { name: 'محمد أحمد  التجريبي', id: '1000000001', file: '778899', kg: 81.6, age: 34, type: 'Type 1', egfr: 95 }, basis: 'plan', text: ['Lantus: 22 units QHS'], basal: { name: 'Lantus', units: 22, time: 'bedtime' }, meal: { name: 'NovoRapid', breakfast: 8, lunch: 10, dinner: 9 }, stop: [], note: [], ...o });
+  const rd = o => Link.read(good(o), T), none = (o, re, m) => { const r = rd(o); eq([r.ok, r.doses, r.drug], [true, null, ['', '']], m + ': no dose passes'); eq(re.test(r.stop.join(' ')), true, m + ': says why: ' + r.stop.join(' ')); };
+  let r = rd(); eq([r.doses, r.drug, r.who.n, r.who.id, r.who.kg, r.stop], [[22, 8, 10, 9], ['Lantus', 'NovoRapid'], 'محمد أحمد التجريبي', '1000000001', 82, []], 'a full plan');
+  eq(rd({ meal: null }).doses, [22, 0, 0, 0], 'bedtime only'); eq(rd({ basal: null }).doses, [0, 8, 10, 9], 'meals only'); eq(rd({ meal: { name: 'Fiasp', breakfast: 6, lunch: 0, dinner: 7 } }).doses, [22, 6, 0, 7], 'a meal without a dose');
+  for (const x of [null, 5, 'x', {}, { fmt: 'other' }]) eq([typeof Link.read(x).err, Link.read(x).ok], ['string', undefined], 'not a plan');
+  eq(/newer/.test(rd({ v: 2 }).err), true, 'a newer format is refused'); eq(/version/.test(rd({ v: undefined }).err), true, 'no version'); eq(/without a patient/.test(rd({ patient: {} }).err), true, 'no patient');
+  for (const u of [8.5, '8', -2, 101, 1e9, NaN, {}, true]) { none({ basal: { name: 'Lantus', units: u, time: 'bedtime' } }, /not a dose/, 'bedtime ' + String(u)); none({ meal: { name: 'NovoRapid', breakfast: u, lunch: 10, dinner: 9 } }, /not a dose/, 'breakfast ' + String(u)); }
+  none({ basal: { name: 'Lantus', units: 0, time: 'bedtime' } }, /no dose written/, 'zero'); none({ meal: { name: 'NovoRapid' } }, /no dose written/, 'empty meals'); none({ basal: null, meal: null }, /No insulin/, 'nothing');
+  none({ basal: { name: 'Lantus', units: 22, time: 'morning' } }, /morning/, 'morning'); none({ basal: { name: 'Lantus', units: 22 } }, /time/, 'no time'); none({ basal: { name: 'NPH', units: 22, time: 'bedtime' } }, /NPH/, 'another insulin'); none({ meal: { name: 'constructor', breakfast: 5 } }, /does not fit/, 'odd name');
+  none({ patient: { name: 'ن س ع', type: 'Gestational' } }, /pregnancy/, 'gestational'); none({ stop: [{ code: 'text', detail: 'Lantus: 20-22 units' }] }, /20-22/, 'stopped by the sender, even with doses beside it'); none({ stop: [{ code: 'later', detail: 'z' }] }, /could not be read. z/, 'a reason this page does not know'); none({ stop: [{ code: 'toString' }] }, /could not/, 'odd code'); none({ stop: [null] }, /could not/, 'odd stop');
+  eq([rd({ readings: [{ at: 1, v: 120 }], extra: 1 }).doses, rd({ note: [{ code: 'later' }] }).note], [[22, 8, 10, 9], []], 'fields added later are ignored, not refused');
+  eq([rd({ patient: { name: 'ن', id: '99', kg: 9999, egfr: '12' } }).who], [{ n: 'ن', id: '', file: '', kg: 0, age: 0, type: '', egfr: 0, lows: false, unaware: false }], 'a wrong ID or weight is left empty');
+  console.log(n - f, 'of', n, 'passed, with the link');
+}
+
+// ---- the visit summary
+{
+  const day = s => new Date(s + 'T12:00').getTime(), T = day('2027-02-10'), base = { t: day('2027-01-20'), d: [22, 8, 10, 9], drug: ['Lantus', 'NovoRapid'] };
+  const p = { pv: 7, mode: 'corr', start: [24, 8, 10, 9], drug: ['Lantus', 'NovoRapid'], base }, H = (k, s, e, all, avg, ok, o = {}) => ({ k, s, e, all, sum: avg * all, ok, dose: [22, 8, 10, 9], ...o });
+  const st = { ...State.fresh(p), dose: [24, 8, 10, 10], hist: [H('up', '2027-01-01', '2027-01-07', 28, 300, 0), H('doc', undefined, '2027-01-20', undefined, 0, undefined), H('up', '2027-01-20', '2027-01-26', 28, 200, 7), H('down', '2027-01-27', '2027-01-30', 13, 150, 9), H('ok', '2027-01-31', '2027-02-06', 20, 140, 16, { xh: 2 })],
+    lows: [{ t: day('2027-01-05'), v: 40 }, { t: day('2027-01-30'), v: 52 }, { t: day('2027-01-31'), v: null }, { t: day('2027-02-01'), v: 66 }], wk: { s: '2027-02-08', r: { '0-0': { v: 100, t: day('2027-02-08') }, '1-0': { v: 120, t: day('2027-02-09') }, '2-0': { v: 110, t: T }, '2-1': { v: null, t: T } }, low: [] } };
+  let v = Rule.visit(p, st, T);
+  eq([v.from, v.start, v.now], ['2027-01-20', [22, 8, 10, 9], [24, 8, 10, 10]], 'from the last plan the doctor wrote');
+  eq([v.a, v.b], [{ s: '2027-01-20', avg: 200, pct: 25, n: 28 }, { s: '2027-01-31', avg: 140, pct: 70, n: 20 }], 'first and latest full week, a high on an unusual day is not in target');
+  eq(v.lows, { n: 3, very: 1, blank: 1, min: 52, last: '2027-02-01' }, 'lows of this period only'); eq([v.got, v.want, v.last], [64, 28 + 13 + 28 + 9, '2027-02-10'], 'readings kept against planned, today counted only as far as it went');
+  v = Rule.visit(p, { ...st, pv: 6 }, T); eq([v.now, v.last], [[24, 8, 10, 9], '2027-02-06'], 'a new plan the patient has not opened: the doses of the plan');
+  v = Rule.visit(p, null, T); eq([v.got, v.want, v.a, v.b, v.lows.n, v.now], [0, 0, null, null, 0, [24, 8, 10, 9]], 'never opened');
+  v = Rule.visit({ ...p, base: undefined }, { ...st, hist: st.hist.slice(2), wk: null }, T); eq([v.from, v.start, v.a.avg], ['2027-01-20', [22, 8, 10, 9], 200], 'a patient from before this version starts at the first record');
+  v = Rule.visit(p, { ...st, hist: [], lows: [], wk: { s: '2027-02-09', r: { '0-0': { v: 180, t: T, x: 'food' } }, low: [] } }, T); eq([v.a, v.b, v.want], [null, { s: '2027-02-09', avg: 180, pct: 0, n: 1 }, 4], 'a few readings: one line');
+  console.log(n - f, 'of', n, 'passed, with the visit summary');
+}
