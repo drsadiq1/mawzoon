@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mawzoon — dose follow-up</title>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#24393b;--soft:#56696b;--pri:#2b7a78;--mint:#e7f4f1;--peach:#fdf1ea;--line:#d5e4e1;--redbg:#fdeaea;--red:#a3303c;--desk:#f1f7f6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.65 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 16px;font-weight:700;background:var(--bg)}
+:focus-visible{outline:3px solid #e08e6d;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.go{background:var(--pri);color:#fff;border-color:var(--pri)}button.txt{background:none;border-color:transparent;text-decoration:underline;font-weight:600}
+table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pt{max-width:480px;margin:auto;background:var(--bg);font-size:18px}.pt section{padding:26px 16px}.pt h2{font-size:25px;line-height:1.4}.pt h3{font-size:19px;margin-top:14px}
+.pt .hero{background:var(--mint);padding:20px 0 0}.pt .hero h1{font-size:30px;line-height:1.35;padding:0 16px}.pt .hero p{padding:0 16px 12px;font-size:19px}.pt .hero svg{display:block;width:100%}
+.pt .main{padding-top:16px;display:grid;gap:12px}.card{border-radius:18px;padding:18px 16px}.card>*+*{margin-top:10px}.card.soft{background:var(--peach)}.card.good{background:var(--mint)}.card.dose{background:var(--mint)}.card.red{background:var(--redbg)}
+.card .go,.go.wide{width:100%;min-height:58px;font-size:20px}.inp{display:flex;align-items:center;gap:10px;direction:ltr}.inp input{flex:1;height:72px;font-size:38px;font-weight:800;text-align:center;border:2px solid var(--pri);border-radius:14px;background:var(--bg)}.inp span{color:var(--soft)}.er1:empty{display:none}.er1{color:var(--red);font-weight:700}
+.opts{display:grid;gap:8px}.opts button{min-height:56px;font-size:18px;text-align:start}.opts.two{grid-template-columns:1fr 1fr}.opts.two button{text-align:center}
+.chg{display:flex;align-items:center;justify-content:center;gap:18px}.chg b{font-size:44px;line-height:1.2}.chg b:first-child{opacity:.6;font-size:34px}.chg i{font-style:normal}.sum{font-size:22px}.sum b{font-size:30px}
+.chk{list-style:none;padding:0}.chk li{padding:10px 0;border-top:1.5px solid #eed9cc;display:grid;gap:6px}.chk div{display:flex;gap:8px}.chk button{flex:1}.chk .on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin:12px 0}.ds div{background:var(--mint);border-radius:14px;padding:10px 4px;text-align:center;display:grid}.ds b{font-size:32px;line-height:1.25}.ds small{font-size:13px;overflow-wrap:anywhere}.ds .nt{background:#dfe9f5}
+.pt .note{background:var(--peach)}.pt .note p{font-size:21px}.log{table-layout:fixed;margin-top:10px}.log th,.log td{border:1.5px solid var(--line);text-align:center;padding:4px 2px}.log th{font-size:14px;line-height:1.35}.log small{display:block;font-size:12px;font-weight:400;line-height:1.3}
+.pt .log col:first-child{width:16%}.pt .log td{padding:0;height:52px}.pt .log td button{width:100%;min-height:52px;border:0;border-radius:0;background:none;padding:0;font-size:18px;line-height:1.2}.log td.h{background:#fdebdd;font-weight:800}.log td.l{background:var(--redbg);font-weight:800}.log .now th{background:var(--pri);color:#fff}.log tfoot td{font-weight:800}
+.win{font-size:19px;font-weight:800;color:var(--pri);margin:10px 0}.pt ul{padding-inline-start:22px}.ct{margin-top:10px}.em{background:var(--redbg);border-radius:14px;padding:12px 14px;margin-top:12px}.pt .jr{list-style:none;padding:0}.jr li{display:grid;padding:8px 0;border-top:1.5px solid var(--line)}.pt footer{padding:16px 16px 30px;font-size:14px;color:var(--soft);text-align:center}
+.doc{background:var(--bg);min-height:100vh;font:16px/1.5 "IBM Plex Sans","Segoe UI",Cairo,sans-serif;padding:20px max(16px,3vw) 40px;text-align:left}.doc h1{font-size:28px;line-height:1.2}.doc h2{font-size:23px;line-height:1.35}.doc h3{font-size:17px;margin:16px 0 4px}.doc header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}.doc button{font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:16px 0}.kp button{display:grid;text-align:start;padding:10px 14px;border-color:transparent;background:var(--mint)}.kp b{font-size:32px;line-height:1.15}.kp .call{background:#f7d3d5}.kp .low{background:var(--redbg)}.kp .quiet{background:var(--peach)}.kp .rev{background:#fde9cf}.kp button[aria-pressed=true]{border-color:var(--ink)}
+.cols.open{display:grid;gap:24px;align-items:start}@media(min-width:1050px){.cols.open{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}@media(max-width:1049px){.cols.open .det{order:-1}}
+.doc input:not([type=checkbox]),.doc select,.doc textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}.doc label{display:grid;gap:4px;font-weight:600;margin-top:10px}.doc .ck{display:flex;gap:10px;align-items:start;font-weight:400}.doc .ck input{width:22px;height:22px;flex:none}
+.lst table{margin-top:10px}.lst th{font-size:14px;color:var(--soft);text-align:start;padding:6px}.lst td{border-top:1.5px solid var(--line);padding:4px 6px}.lst .on{background:var(--mint)}.nm{display:grid;background:none;border:0;padding:4px 0;text-align:start;width:100%}.nm small{font-weight:400;color:var(--soft)}.pg{margin-top:12px}
+.st{display:inline-block;border-radius:8px;padding:2px 8px;line-height:1.4}.st.call{background:#f7d3d5;font-weight:600}.st.low{background:var(--redbg)}.st.quiet{background:var(--peach)}.st.rev{background:#fde9cf}
+.det{border:2px solid var(--line);border-radius:16px;padding:18px}.hd{display:flex;justify-content:space-between;gap:12px;align-items:start}.det .st{margin-top:8px}.doc .ds div{background:var(--mint)}.det .row{margin-top:16px}.hs th,.hs td{text-align:start;border-top:1.5px solid var(--line);padding:6px}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.doc .qr{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-top:20px;align-items:start}.qr svg{width:100%;height:auto;background:#fff;border-radius:8px}.qr h3{margin-top:0}.bad{background:#a51526;color:#fff;border-color:#a51526}#f_e,#pe,.er{color:var(--red);font-weight:700}.login{max-width:420px;margin:8vh auto;display:grid;gap:14px}
+@media(max-width:560px){.lst th:nth-child(4),.lst td:nth-child(4){display:none}.doc .qr{grid-template-columns:1fr}.qr svg{max-width:220px}.g4{grid-template-columns:1fr 1fr}}
+.demo{background:#fff;border-bottom:1.5px solid var(--line);padding:10px 12px;display:grid;gap:8px;justify-items:center;font-size:15px}.demo .row{justify-content:center}.demo button{min-height:44px;padding:4px 12px}.demo button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}.demo p{text-align:center;max-width:60ch}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.hint{color:var(--soft);font-size:15px;margin-top:6px}
+.chs,.why{list-style:none;padding:0!important;display:grid;gap:8px}.chs li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;flex-wrap:wrap}.chs span{flex:1;min-width:96px;font-weight:700}.chs b{font-size:22px}.chs b.to{font-size:32px;line-height:1.2;color:var(--pri)}.chs i{font-style:normal;font-size:15px;color:var(--soft)}.chs .off{opacity:.5}.pk{width:44px;min-height:44px;padding:0;color:var(--pri);font-size:22px}
+.big{display:flex;align-items:baseline;gap:10px}.big b{font-size:76px;line-height:1.05;color:var(--pri)}.big span{font-size:22px}.dose dl{margin:0;display:grid;gap:4px}.dose dl div{display:flex;justify-content:space-between;border-top:1.5px solid #cfe5e0;padding-top:4px}.dose dd{margin:0;font-weight:800;font-size:21px}
+.opts.three{grid-template-columns:repeat(3,1fr)}.opts.three button{text-align:center;padding:6px}.alt{background:#fff}.de{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.de label{display:grid;text-align:center;font-weight:700}.de input{width:100%;height:58px;text-align:center;font-size:24px;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#fff}.pt .ck{display:flex;gap:10px;margin-top:8px}.pt .ck input{width:24px;height:24px;flex:none}
+.pt .hi{text-align:center;padding-bottom:16px}.pt .hi h1{margin-top:12px}.wel>*+*{margin-top:16px}.pt .wel ol{list-style:none;padding:0;margin-bottom:0;counter-reset:a;display:grid;gap:12px}.wel li{counter-increment:a;position:relative;padding-inline-start:54px}.wel li::before{content:counter(a);position:absolute;inset-inline-start:0;top:4px;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--pri);font-weight:800;font-size:20px;display:grid;place-items:center}.wel li b{display:block;font-size:20px}.sg{color:var(--soft)}.sg b{color:var(--ink);font-size:20px}
+.prog{background:var(--mint)}.pr{display:grid;grid-template-columns:96px 1fr;gap:2px 10px;align-items:center;margin-top:12px}.pr i{font-style:normal;display:block;background:#f6c9b5;border-radius:10px;padding:2px 12px;font-size:22px}.pr.b i{background:#8ecbb5}.pr small{grid-column:2;color:var(--soft)}.prog p{margin-top:12px}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ba div{display:grid;border-top:3px solid var(--line);padding-top:6px}.ba b{font-size:30px;line-height:1.2}.ba .dn b{color:var(--pri)}.ba small{color:var(--soft)}
+.tl{display:grid;gap:8px}
+.ba.four{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.ba .up{border-color:#f0a98e}.rd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.rd input{width:110px;height:56px;text-align:center;font-size:24px;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#fff}
+
+.opts button.on{border-color:var(--pri);background:var(--mint);font-weight:600}
+
+.ask{background:var(--peach);border-radius:12px;padding:12px 14px;margin:14px 0}
+
+.ask{background:var(--peach);border-radius:12px;padding:12px 14px;margin:14px 0}
+
+.rst{margin-top:6px}.rst summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.rst input[type=file]{border:0;padding:0}
+
+/* ---- الشكل: يُقرأ بعد ما فوقه فيغلبه، ولا يمس أي سطر من المنطق المختبر.
+   أربعة أشياء: حجم خط يختاره المريض، هدوء أكثر في المسافات والتباين، جدول أسبوع أوضح على الجوال، وصفحة تُطبع فعلًا. */
+:root {
+  --sz: 1;                       /* حجم الخط: يغيّره المريض من زرّي أ− وأ+ */
+  --ink: #1f3436;                /* تباين أعلى قليلًا للقراءة في الشمس وللعين الكبيرة في السن */
+  --soft: #4a5f61;
+  --mint: #eaf5f2;
+  --peach: #fdf2ec;
+  --line: #d9e7e4;
+}
+.pt { font-size: calc(18px * var(--sz)); max-width: 520px; }
+.pt section { padding: 22px 18px; }
+.pt h2 { font-size: calc(24px * var(--sz)); line-height: 1.45; letter-spacing: -.2px; }
+.pt h3 { font-size: calc(18px * var(--sz)); }
+.pt p, .pt li { font-size: calc(17.5px * var(--sz)); }
+
+/* الترحيب والهوية: الرسمة أهدأ وأقصر، والاسم أوضح */
+.pt .hero { background: linear-gradient(180deg, var(--mint), #f4faf8); padding-top: 14px; }
+.pt .hero h1 { font-size: calc(27px * var(--sz)); }
+.pt .hero svg { max-height: 150px; }
+
+/* البطاقات: حواف أنعم، ظل خفيف بدل الخطوط، ومسافة تتنفس */
+.pt .main { gap: 14px; padding-top: 14px; }
+.card { border-radius: 22px; padding: 20px 18px; box-shadow: 0 1px 2px rgba(31, 52, 54, .06); }
+.card > * + * { margin-top: 12px; }
+.card.soft { background: var(--peach); }
+.card.dose, .card.good { background: var(--mint); }
+.card.red { background: #fdeeee; box-shadow: inset 4px 0 0 #a3303c; }
+
+/* ما يفعله المريض الآن: الرقم أكبر، والزر أعرض، واللمسة أسهل لمن يده ترتجف */
+.inp input { height: calc(78px * var(--sz)); font-size: calc(40px * var(--sz)); }
+.card .go, .go.wide { min-height: calc(62px * var(--sz)); font-size: calc(20px * var(--sz)); border-radius: 16px; }
+.opts button { min-height: calc(58px * var(--sz)); border-radius: 14px; }
+.big b { font-size: calc(80px * var(--sz)); }
+
+/* جرعاتك الآن: مربعات أوضح وأكبر */
+.ds div { border-radius: 16px; padding: 12px 6px; }
+.ds b { font-size: calc(34px * var(--sz)); }
+
+/* جدول الأسبوع: خانات أطول، ورأس أوضح، وصفوف متناوبة */
+.pt .log td { height: calc(58px * var(--sz)); }
+.pt .log td button { min-height: calc(58px * var(--sz)); font-size: calc(19px * var(--sz)); }
+.pt .log tbody tr:nth-child(odd) td { background-color: #fafcfc; }
+.pt .log td.h { background-color: #fcead9; }
+.pt .log td.l { background-color: #fbe6e6; }
+.log th { font-size: calc(13.5px * var(--sz)); }
+
+/* زرّا حجم الخط: صغيران، في الأسفل، بلا استعراض */
+.szb { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 6px 0 18px; color: var(--soft); font-size: 15px; }
+.szb button { min-height: 44px; min-width: 52px; border-radius: 12px; font-weight: 800; }
+
+/* الورقة المطبوعة: أزرار تختفي، وجدول وجرعات وتعليمات تبقى، بالأسود على الأبيض */
+@media print {
+  body { background: #fff; }
+  .demo, .tl, .szb, .pt footer, .net { display: none !important; }
+  .pt { max-width: none; font-size: 11.5pt; box-shadow: none; }
+  .pt .hero { background: none; padding: 0 0 6pt; }
+  .pt .hero svg, .prog, .jr { display: none; }
+  .pt section { padding: 6pt 0; break-inside: avoid; }
+  .pt button { display: none; }
+  .pt .log td button { display: block; min-height: 0; height: auto; }
+  .card, .card.soft, .card.good, .card.dose, .card.red { background: none !important; border: 1pt solid #000; box-shadow: none; border-radius: 6pt; padding: 8pt; }
+  .log th, .log td { border: 1pt solid #000 !important; background: none !important; }
+  .log td.h::after { content: " (عالي)"; font-size: 8pt; }
+  .log td.l::after { content: " (نازل)"; font-size: 8pt; }
+  .ds div { border: 1pt solid #000; background: none; }
+  .em, .note { border: 1pt solid #000; background: none; }
+}
+
+/* شريط التحديث: يظهر فقط حين تكون الصفحة المفتوحة أقدم من المرفوع، ولا يغطي ما يفعله المريض */
+.upb{position:fixed;inset-inline:0;bottom:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--mint);border-top:2px solid var(--pri);padding:8px 12px;font-weight:700}
+.upb button{min-height:44px;background:var(--pri);color:#fff;border-color:var(--pri)}
+@media print{.upb{display:none}}
+</style></head><body>
+<div id="app"></div><script>
+// filled in once, after the database is made. Both values are public by design; the data itself is sealed
+const CFG = { url: "", anon: "" };
+</script><script>
+// Shared by the patient page and the doctor's dashboard: the dosing rule, the encryption and the storage. No page code here.
+// ---- every clinical number is in R, for the doctor to approve
+const R = {
+  low: 70, veryLow: 54, veryHigh: 300, days: 7, need: 4, minReads: 4,
+  hi: { basic: [130, 180, 180, 180], corr: [130, 130, 130, 180] },
+  // several doses may go up in one week, never by more than a tenth of the daily total together, and none that came near a low
+  maxChanges: 3, weekCap: .1, near: 80, gapHours: 4, selfJump: .2,
+  // sharing the corrections: half of them move each week, a dose grows by a fifth at most, and a rise counts from 20 mg/dL on at least 4 days
+  move: .5, moveLow: .35, lowWin: 28, doseCap: .2, minRise: 20, minUnits: 1, hours: [8, 5, 6, 5],
+  steps: [4, 3, 3, 3],                                  // how far above the doctor's dose the patient may go: bedtime, then meals
+  up: d => (d < 10 ? 1 : d < 40 ? 2 : 4),
+  // lowering a dose: 10 to 20% of it, which is the usual guide after a low. Above 50 units the old flat 6 was under a tenth, so it follows the dose
+  down: d => (d < 10 ? 1 : d < 20 ? 2 : d < 40 ? 4 : Math.max(6, Math.round(d * .12))),
+  goodWeeks: 2, restDays: 30, stuck: 3,
+  // correction before a meal. Rows start at 151, 201, 251, 301; level = units for every 50 above target, by the units taken in a day
+  rows: [151, 201, 251, 301], levels: [[18, .5], [35, 1], [60, 1.5], [80, 2], [120, 3]], perKg: .5,
+  // ---- the four safety rules added after the reliability review
+  capKg: 1,            // an absolute ceiling on the daily units: never above this many units for each kilogram, whatever the readings say
+  realGap: .2,         // the first week only collects: if what the patient really takes is a fifth below the written dose, the tool starts from the real one
+  red: ['verylow', 'again', 'floor0', 'lows'],   // only these reach the patient as "call the clinic today"; the rest wait in the doctor's dashboard
+  tags: ['sport', 'ill', 'food', 'ster'],  // the unusual day: a high on such a day is not counted, a low on it still stops every raise
+  // below target before a meal the same table runs backwards, one row only: a step down, never more than a fifth of the dose.
+  // Not after a low that was just treated, because the sugar taken for it is still coming up.
+  back: 100, backCap: .2, backMax: 3, hypoHours: 2,
+  // ---- type 1: the floor, the long-acting dose, repeated lows and ketones
+  floorPct: .5,        // a dose is never walked below half of what the doctor wrote, and never to zero. Below that it is the doctor's decision, not the tool's
+  nightDrop: 50,       // ADA's own example of a bedtime-to-morning fall that says the long-acting dose is already too big
+  lowHold: 14, lowStop: 3, lowStopWin: 28,   // two lows in two weeks stop the raises; three in four weeks stop the tool and call the doctor
+  // the pace, chosen by the doctor for each patient. 'care' is the default: it waits a week longer after lows and moves
+  // less of the correction. 'fast' is the older behaviour: quicker to target, and more lows. The hard safety rules
+  // (the floor, the ceiling, the untaken dose, the long-acting dose, the ketone lines) are the same in both.
+  ketone: 250, ketoneDays: 2,  // type 1: two highs of 250 or more in one day, or illness, means the ketone question comes before any dose talk
+  // ---- uncovered snacks. An unplanned snack lifts one reading, the patient corrects it, and the correction is then
+  // shared into the fixed doses: a permanent raise bought by a one-off biscuit. The answer asks the patient for nothing
+  // new: the tool believes the climb that repeats on most days instead of the middle day of the week. Measured in
+  // tests/sim5.js over 700 patients and seven snacking patterns: lows on snack-free days 11.4 -> 8.0 per 1000 readings,
+  // and under 54 there 3.7 -> 2.6, at the cost of about 2 mg/dL on the average. 'fast' keeps the middle day.
+  riseQ: { care: .25, fast: .5 }
+};
+// نسخة الأداة. تتغير مع كل تحديث يُرفع، ويُكتب الرقم في app/version.json، فتعرف الصفحة المفتوحة في جوال المريض أن فيه أحدث منها
+const APPV = '1.0.0';
+const DAY = 864e5;
+const dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dayNo = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / DAY); };
+const addDays = (s, n) => new Date((dayNo(s) + n) * DAY).toISOString().slice(0, 10);
+
+const Rule = {
+  // index 0 bedtime insulin, 1 breakfast, 2 lunch, 3 dinner; the reading in column c judges the insulin with the same index, in both modes
+  ladder(i, start) {
+    const v = []; for (let d = Math.max(0, start - R.down(start)); d < start; d += R.up(d)) v.push(d);
+    let d = start; v.push(d); for (let k = 0; k < R.steps[i]; k++) { d += R.up(d); v.push(d); } return v;
+  },
+  raise: (i, start, d) => Rule.ladder(i, start).find(x => x > d) ?? null,
+  // the floor: half of the dose the doctor wrote, and never zero. In type 1 a dose cannot be walked down to nothing, and
+  // long-acting insulin is never stopped, so below the floor the tool stops lowering and asks for the doctor instead
+  floor: (i, start) => (start ? Math.max(1, Math.ceil(start * R.floorPct)) : 0),
+  lower(i, start, d) {
+    const fl = Rule.floor(i, start), to = Math.max(Math.min(fl, d), d - R.down(d));
+    return { to, call: to <= fl || to < Rule.ladder(i, start)[0] };
+  },
+  units: (lv, row) => Math.floor((R.rows[row] - 100) / 50 * lv),
+  // the suggested level. Weight can raise it by one, and only if 1800/daily units predicts no reading under 70; frail means older, eGFR under 45 or recent lows
+  level(doses, kg = 0, taken = true, frail = false) {
+    const t = doses.reduce((a, b) => a + b, 0), at = u => R.levels.filter(l => u >= l[0]).length - 1; let i = at(t); if (i < 0) return 0;
+    const w = kg * R.perKg, safe = lv => R.rows.every((g, r) => g - Rule.units(lv, r) * 1800 / t >= R.low);
+    if (w > t && at((t + w) / 2) > i && safe(R.levels[i + 1][1])) i++;
+    if (!taken) i = Math.min(i, 1); if (frail) i--; return i < 0 ? 0 : R.levels[i][1];
+  },
+  kind: (mode, c, v) => (v < R.low ? 'l' : v > R.hi[mode][c] ? 'h' : 'ok'),
+  // what to inject now, in the plan with correction: the reading before a meal goes with that meal, the bedtime reading with the bedtime dose
+  now(plan, st, c, v, lowToday, t, tag) {
+    const i = (c + 1) % 4, fix = st.dose[i]; if (plan.mode !== 'corr' || !fix) return null;
+    const x = Rule.corr(plan, c, v, false), o = { c, i, v, fix, u: 0, why: '', call: v >= R.rows[3] };
+    if (c < 3 && v < R.back && v >= R.low) {                       // below target before a meal, not at bedtime
+      const fresh = (st.lows || []).some(q => t - q.t < R.hypoHours * 36e5);
+      // a meal dose still acting, or a day of exercise or illness, makes a second fall likely: then the step down stays even after a treated low
+      const risky = (st.lastDose && t - st.lastDose < R.gapHours * 36e5) || tag === 'sport' || tag === 'ill';
+      const cut = plan.lv ? Math.min(Rule.units(plan.lv, 0), R.backMax, Math.floor(fix * R.backCap)) : 0;
+      if (fresh && !risky) o.why = 'fed';                            // treated a low just now: the usual dose, and eat straight away
+      else if (cut > 0) { o.cut = cut; o.why = fresh ? 'fedless' : 'less'; }
+      else if (fresh) o.why = 'fed';
+      return o;
+    }
+    if (!x || !x.u) return o;
+    o.why = st.stop || plan.pause ? 'stop' : st.noCorr ? 'off' : lowToday ? 'low' : st.lastDose && t - st.lastDose < R.gapHours * 36e5 ? 'soon' : ''; if (!o.why) o.u = x.u; return o;
+  },
+  corr(plan, c, v, lowToday) {
+    if (plan.mode !== 'corr' || c > 2 || !plan.lv || !plan.start[c + 1] || lowToday || v < R.rows[0]) return null;
+    const row = R.rows.filter(g => v >= g).length - 1, u = Rule.units(plan.lv, row); return u || row === 3 ? { u, call: row === 3 } : null;
+  },
+  stats(plan, wk) {
+    const s = { hi: [0, 0, 0, 0], lo: [0, 0, 0, 0], n: [0, 0, 0, 0], cd: [0, 0, 0, 0], cu: [0, 0, 0, 0], v: [[], [], [], []], x: [0, 0, 0, 0], ok: 0, all: 0, sum: 0, dn: [0, 0, 0, 0], ds: [0, 0, 0, 0] };
+    for (const [k, x] of Object.entries(wk?.r || {})) {
+      if (x.v == null) continue; const c = +k.split('-')[1], z = Rule.kind(plan.mode, c, x.v);
+      s.n[c]++; s.all++; s.sum += x.v; s.v[c].push(x.v);
+      // a reading the patient marked as an unusual day (sport, illness, different food, steroids) is not counted as a high, but a low on it still counts
+      if (x.x) { s.x[c]++; if (z === 'l') s.lo[c]++; else s.ok++; } else if (z === 'h') s.hi[c]++; else if (z === 'l') s.lo[c]++; else s.ok++;
+      if (x.u) { s.cd[c]++; s.cu[c] += x.u; }
+      if (x.d != null) { const i = (c + 1) % 4; s.dn[i]++; s.ds[i] += Math.max(0, x.d - (x.u || 0)); }   // the fixed part of what was really injected, the correction taken off
+    } return s;
+  },
+  // the weekly decision: a low stops every raise. Otherwise each time of day that is high on most days points to one dose, one step each, fasting first
+  // the absolute ceiling on the daily units. The doctor may write it for the patient; otherwise it comes from the weight, and without a weight there is none
+  capTDD: plan => (plan.cap ? +plan.cap : plan.kg ? Math.round(plan.kg * R.capKg) : Infinity),
+  // the first week only collects: what the patient really injects against what the doctor wrote
+  real(plan, s) {
+    const used = [0, 1, 2, 3].filter(i => plan.start[i]); if (used.some(i => s.dn[i] < R.need)) return null;
+    const mean = used.map(i => s.ds[i] / s.dn[i]), w = used.reduce((a, i) => a + plan.start[i], 0), g = mean.reduce((a, b) => a + b, 0);
+    if (!w || g >= w * (1 - R.realGap)) return null;
+    const dose = [...plan.start]; used.forEach((i, q) => { dose[i] = Math.max(0, Math.round(mean[q])); });
+    return { dose, written: w, taken: Math.round(g) };
+  },
+  decide(plan, st) {
+    if (plan.pause || st.stop) return { k: 'stop' };
+    const s = Rule.stats(plan, st.wk), H = R.hi[plan.mode], mid = a => { const b = [...a].sort((x, y) => x - y); return b.length ? (b[(b.length - 1) >> 1] + b[b.length >> 1]) / 2 : 0; };
+    if ((st.wk.low || []).length || s.lo.some(Boolean)) return { k: 'hold', s };
+    // a week that follows two lows does not raise either: the cause of a low is usually still there the week after
+    if (plan.pace !== 'fast' && (st.lows || []).filter(l => Date.now() - l.t < R.lowHold * DAY).length >= 2) return { k: 'hold2', s };
+    // before the first change of all: if the written dose is not the dose being taken, start again from the real one and tell the doctor
+    if (!st.hist.some(h => h.k !== 'doc') && !st.rebased) { const x = Rule.real(plan, s); if (x) return { k: 'real', s, ...x }; }
+    const high = [0, 1, 2, 3].filter(c => s.hi[c] >= R.need).sort((a, b) => (!a ? -1 : !b ? 1 : s.hi[b] - s.hi[a] || a - b));
+    if (high.length && high[0] > 0 && s.n[0] < R.minReads) return { k: 'few', s };     // without the fasting readings the first cause can't be judged
+    const sh = plan.mode === 'corr' ? Rule.share(plan, st, s) : null; if (sh) return sh;
+    if (!high.length) return s.n.some(n => n < R.minReads) ? { k: 'few', s } : { k: 'ok', s };
+    const ch = [], skip = [], weeks = st.hist.filter(h => h.k !== 'doc').slice(-R.stuck), tdd = st.dose.reduce((a, b) => a + b, 0), max = Math.min(R.maxChanges, plan.max || R.maxChanges); let add = 0;
+    for (const c of high) {
+      // a high that is only carried over from the time before it is left alone: take that excess away and count the high days again
+      const from = c && s.n[plan.mode === 'corr' ? c - 1 : 0] >= R.minReads ? (plan.mode === 'corr' ? c - 1 : 0) : -1, over = from < 0 ? 0 : Math.max(0, mid(s.v[from]) - H[from]);
+      const own = s.v[c].filter(v => v - over > H[c]).length, to = plan.start[c] ? Rule.raise(c, plan.start[c], st.dose[c]) : null;
+      const stuck = weeks.length === R.stuck && weeks.every(h => h.k === 'up' && h.ch.some(x => x.i === c)) && s.hi[c] >= weeks[0].hi[c];
+      const hitCap = tdd + add + (to == null ? 0 : to - st.dose[c]) > Rule.capTDD(plan);
+      const why = !plan.start[c] ? 'none' : stuck ? 'stuck' : to == null ? 'top' : hitCap ? 'ceiling' : !c && Rule.overBasal(plan, st, s) ? 'basal' : Rule.short(st, s, c) ? 'missed' : own < R.need ? 'carry' : Math.min(...s.v[c]) < R.near ? 'near' : ch.length >= max ? 'max' : ch.length && add + to - st.dose[c] > tdd * R.weekCap ? 'cap' : '';
+      if (why) skip.push({ i: c, why }); else { ch.push({ i: c, from: st.dose[c], to }); add += to - st.dose[c]; }
+    }
+    if (ch.length) return { k: 'up', ch, skip, s };
+    const call = skip.find(x => ['none', 'stuck', 'top'].includes(x.why)); return call ? { k: 'call', why: call.why, i: call.i, s, skip } : { k: 'near', s, skip };
+  },
+  // the plan with correction: where does glucose climb? Each stretch of the day belongs to one dose: bedtime to fasting = the long-acting,
+  // one meal reading to the next = the meal dose between them. The effect of the correction taken there is added back, so what is left is the
+  // climb the fixed dose failed to cover. Over a steady week the climbs add up to the corrections, which is why the units can be shared by them.
+  rises(plan, wk, dose) {
+    const S = 1800 / dose.reduce((a, b) => a + b, 0), at = (d, c) => wk.r[`${d}-${c}`], ok = x => x && x.v != null && !x.x, E = [[], [], [], []];
+    const full = (x, i) => ok(x) && x.d != null && x.d + (x.n || 0) >= dose[i];                      // a missed or smaller dose, or an unusual day, says nothing about the dose itself
+    for (let d = 0; d < R.days; d++) {
+      for (let c = 0; c < 3; c++) if (full(at(d, c), c + 1) && ok(at(d, c + 1))) E[c + 1].push(at(d, c + 1).v - at(d, c).v + ((at(d, c).u || 0) - (at(d, c).n || 0)) * S);
+      if (full(at(d, 3), 0) && ok(at(d + 1, 0))) E[0].push(at(d + 1, 0).v - at(d, 3).v);
+    }
+    // the middle day of the week, or lower. A snack lifts the worst days only, so believing a lower day means the tool
+    // raises for the shortfall that is there on most days, and lets the one-off spike pass
+    const Q = R.riseQ[plan.pace === 'fast' ? 'fast' : 'care'];
+    const q = a => { const b = [...a].sort((x, y) => x - y); if (!b.length) return 0; if (Q >= .5) return (b[(b.length - 1) >> 1] + b[b.length >> 1]) / 2; return b[Math.min(b.length - 1, Math.floor((b.length - 1) * Q))]; };
+    return { S, E, m: E.map(q) };
+  },
+  // ADA's own test for overbasalization: a large fall from bedtime to morning, or a low in that window, says the long-acting
+  // dose is already bigger than the patient needs. Raising it then is the mistake the standards warn about, so the tool
+  // refuses that one raise and leaves it for the doctor, who can see the same number in his dashboard.
+  overBasal(plan, st, s) {
+    if (s.lo[0]) return true; if (plan.mode !== 'corr') return false;
+    const E = Rule.rises(plan, st.wk, st.dose).E[0];
+    return E.length >= R.need && E.filter(x => x <= -R.nightDrop).length * 2 >= E.length;
+  },
+  // a dose that is not actually being taken is not the dose to raise: the week says the written dose and the injected dose differ
+  short: (st, s, i) => s.dn[i] >= R.need && s.ds[i] / s.dn[i] < st.dose[i] * (1 - R.realGap),
+  share(plan, st, s) {
+    const T = Object.entries(st.wk.r).filter(([k, x]) => +k[2] < 3 && x.v != null && x.d != null), days = new Set(T.map(([k]) => k[0])).size, tot = T.reduce((a, [, x]) => a + (x.u || 0), 0); if (!days || tot / days < R.minUnits) return null;
+    const U = tot / days; if (U < R.minUnits) return null;
+    const { E, m } = Rule.rises(plan, st.wk, st.dose), used = [0, 1, 2, 3].filter(i => plan.start[i]); if (used.some(i => E[i].length < R.need)) return { k: 'few', s, dose: true };
+    const tdd = st.dose.reduce((a, b) => a + b, 0), night = plan.start[0] ? Math.max(0, m[0]) : 0, H = R.hours, w = [0, 0, 0, 0], skip = [];
+    // a missing long-acting dose lifts the day as well, in proportion to the hours; and a fall overnight is taken off dinner
+    [1, 2, 3].forEach(i => { if (!plan.start[i]) return; const all = m[i] + (i === 3 ? Math.min(0, m[0]) : 0), b = Math.min(Math.max(0, all), night * H[i] / H[0]); w[0] += b; w[i] = Math.max(0, all - b); }); w[0] += night;
+    const lowEnd = i => Math.min(...s.v[i], ...(i === 3 ? s.v[0] : []));
+    [0, 1, 2, 3].forEach(i => {
+      const steady = E[i].filter(x => x > 0).length >= R.need, top = plan.start[i] && Rule.ladder(i, plan.start[i]).at(-1) <= st.dose[i];
+      const why = !w[i] ? '' : w[i] < R.minRise || !steady ? 'small' : lowEnd(i) < R.near ? 'near' : top ? 'top' : !i && Rule.overBasal(plan, st, s) ? 'basal' : Rule.short(st, s, i) ? 'missed' : ''; if (!w[i] || why) { if (why && why !== 'small') skip.push({ i, why }); w[i] = 0; }
+    });
+    const max = Math.min(R.maxChanges, plan.max || R.maxChanges), pick = [0, 1, 2, 3].filter(i => w[i]).sort((a, b) => w[b] - w[a]); pick.slice(max).forEach(i => { w[i] = 0; skip.push({ i, why: 'max' }); });
+    const W = w.reduce((a, b) => a + b, 0); if (!W) { const c = skip.find(x => x.why === 'top'); return c ? { k: 'call', why: 'top', i: c.i, s, skip } : { k: 'near', s, skip }; }
+    const headroom = Math.max(0, Rule.capTDD(plan) - tdd); if (!headroom) { skip.push({ i: pick[0], why: 'ceiling' }); return { k: 'near', s, skip }; }
+    // after any low in the last four weeks a smaller share of the correction moves into the fixed doses
+    const mv = (st.lows || []).some(x => Date.now() - x.t < R.lowWin * DAY) && plan.pace !== 'fast' ? R.moveLow : R.move;
+    const units = Math.max(1, Math.min(headroom, Math.round(Math.min(U * mv, tdd * R.weekCap)))), room = i => Math.min(Math.max(1, Math.floor(st.dose[i] * R.doseCap)), Rule.ladder(i, plan.start[i]).at(-1) - st.dose[i]);
+    const add = [0, 0, 0, 0]; for (let n = 0; n < units; n++) { const i = pick.slice(0, max).filter(q => w[q] && add[q] < room(q)).sort((a, b) => (units * w[b] / W - add[b]) - (units * w[a] / W - add[a]))[0]; if (i == null || (n && units * w[i] / W - add[i] < .25)) break; add[i]++; }
+    const ch = [0, 1, 2, 3].filter(i => add[i]).map(i => ({ i, from: st.dose[i], to: st.dose[i] + add[i], w: Math.round(100 * w[i] / W) }));
+    return { k: 'up', ch, skip, s, U: Math.round(U * 10) / 10, m: m.map(Math.round) };
+  },
+  // average and share in target at the start and now: first and last 3 days inside the first week, then first week against the latest one
+  progress(plan, st) {
+    const W = st.hist.filter(h => h.all >= 14 && h.sum), cur = Rule.stats(plan, st.wk), mk = (sum, all, ok) => ({ avg: Math.round(sum / all), pct: Math.round(100 * ok / all) });
+    const now = cur.all >= 14 ? cur : W.length > 1 ? W.at(-1) : null;
+    if (W.length && now) return { a: mk(W[0].sum, W[0].all, W[0].ok), b: mk(now.sum, now.all, now.ok), la: 'week', w: W.length + (now === cur ? 1 : 0) };
+    const r = Object.entries(st.wk?.r || {}).filter(([, x]) => x.v != null).map(([k, x]) => ({ d: +k[0], ok: Rule.kind(plan.mode, +k[2], x.v) === 'ok', v: x.v })), part = f => { const p = r.filter(f); return p.length >= 6 ? mk(p.reduce((q, x) => q + x.v, 0), p.length, p.filter(x => x.ok).length) : null; };
+    const D = Math.max(-1, ...r.map(x => x.d)); if (D < 5) return null; const a = part(x => x.d < 3), b = part(x => x.d > D - 3); return a && b ? { a, b, la: 'days' } : null;
+  },
+  // a reading under 70: cause is 'known', 'no' or 'corr' (after a correction dose)
+  low(plan, st, i, v, cause, t, severe) {
+    // a second low in the week is urgent when it falls at the same time of day, because that points at one dose; at another time it waits for the doctor
+    const near = (st.lows || []).filter(x => t - x.t < 7 * DAY), again = near.some(x => x.c === i), o = { k: 'known', i, call: '' };
+    if (near.length) o.call = again ? 'again' : 'again2';
+    // three lows in four weeks, whatever their times and whatever the patient says caused them, are the doctor's business
+    if ((st.lows || []).filter(x => t - x.t < R.lowStopWin * DAY).length + 1 >= R.lowStop) o.call = Rule.worse(o.call, 'lows');
+    if (severe || (v != null && v < R.veryLow)) o.call = 'verylow';
+    if (cause === 'corr') { o.k = 'nocorr'; o.call = Rule.worse(o.call, 'corr'); return o; }
+    if (cause === 'known' && !again && o.call !== 'lows') return o;
+    // raises made in the last week are taken back with it, whichever dose they were
+    const h = st.hist.at(-1), rec = h?.k === 'up' && dayNo(dayOf(t)) - dayNo(h.e) <= 7 ? h.ch : [], ch = rec.filter(x => x.i !== i && st.dose[x.i] > x.from).map(x => ({ i: x.i, from: st.dose[x.i], to: Math.max(Math.min(Rule.floor(x.i, plan.start[x.i]), st.dose[x.i]), x.from) }));
+    if (plan.start[i] && st.dose[i]) {
+      const x = Rule.lower(i, plan.start[i], st.dose[i]), was = rec.find(y => y.i === i), fl = Rule.floor(i, plan.start[i]);
+      const to = Math.max(Math.min(fl, st.dose[i]), Math.min(x.to, was ? was.from : x.to));
+      if (to < st.dose[i]) ch.unshift({ i, from: st.dose[i], to });
+      // at the floor the tool has nothing left to lower, so it stops and says so: for the long-acting dose that reaches the patient at once
+      if (x.call || to >= st.dose[i]) o.call = Rule.worse(o.call, i === 0 && to <= fl ? 'floor0' : 'floor');
+    } else o.call = Rule.worse(o.call, 'none');
+    o.k = ch.length ? 'down' : 'none'; o.ch = ch; return o;
+  },
+  // three grades instead of one alarm: red reaches the patient as "call today", amber waits in the doctor's dashboard, yellow is a reminder only
+  urgency: call => (!call ? '' : R.red.includes(call) ? 'red' : call === 'corr' ? 'yellow' : 'amber'),
+  // when two things are wrong at once the patient is told the graver one, and never a softer one over a red
+  order: ['', 'corr', 'floor', 'none', 'again2', 'floor0', 'again', 'lows', 'verylow'],
+  worse: (a, b) => (Rule.order.indexOf(b) > Rule.order.indexOf(a) ? b : a)
+};
+
+// ---- the patient's own record
+const State = {
+  fresh: plan => ({ pv: plan.pv, dose: [...plan.start], wait: null, wk: null, hist: [], lows: [], stop: '', good: 0, rest: '', noCorr: false, seen: false, lastDose: 0, t: 0 }),
+  // a new plan from the doctor starts again from the doctor's doses and keeps the history
+  adopt(plan, st, today) {
+    if (!st) return State.fresh(plan); if (st.pv === plan.pv) return st;
+    return { ...State.fresh(plan), hist: [...st.hist, { k: 'doc', e: today, dose: [...plan.start] }], lows: st.lows, seen: st.seen, lastDose: st.lastDose };
+  },
+  // two phones on one link: the later record wins, and readings of the same week are joined, the later one in each box
+  merge(a, b) {
+    if (!a || !b) return a || b; const [x, y] = a.t >= b.t ? [a, b] : [b, a];
+    if (x.pv !== y.pv) return x.pv > y.pv ? x : y;
+    if (x.hist.length !== y.hist.length) return x.hist.length > y.hist.length ? x : y;
+    if (!x.wk || !y.wk || x.wk.s !== y.wk.s) return x;
+    const r = { ...y.wk.r }; for (const [k, v] of Object.entries(x.wk.r)) if (!r[k] || v.t >= r[k].t) r[k] = v;
+    const lows = [...x.lows]; y.lows.forEach(l => { if (!lows.some(m => m.t === l.t)) lows.push(l); });
+    const wl = [...x.wk.low]; y.wk.low.forEach(l => { if (!wl.some(m => m.t === l.t)) wl.push(l); });
+    return { ...x, wk: { ...x.wk, r, low: wl }, lows, stop: x.stop || y.stop };
+  }
+};
+
+// ---- encryption: the server only ever gets sealed text and a random code
+const te = new TextEncoder(), td = new TextDecoder();
+const b64 = u => { let s = ''; u.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const Box = {
+  rnd: n => b64(crypto.getRandomValues(new Uint8Array(n))),
+  key: raw => crypto.subtle.importKey('raw', typeof raw === 'string' ? unb64(raw) : raw, 'AES-GCM', false, ['encrypt', 'decrypt']),
+  async seal(key, what, obj) {
+    const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: te.encode(what) }, key, te.encode(JSON.stringify(obj))));
+    const o = new Uint8Array(12 + c.length); o.set(iv); o.set(c, 12); return b64(o);
+  },
+  async open(key, what, text) { if (!text) return null; const u = unb64(text); return JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12), additionalData: te.encode(what) }, key, u.slice(12)))); },
+  // the doctor's passphrase makes two separate things: a pass for the server and a key that never leaves the doctor's browser
+  async doctor(pass, salt) {
+    const base = await crypto.subtle.importKey('raw', te.encode(pass.normalize('NFKC').trim()), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(salt), iterations: 600000 }, base, 512));
+    return { auth: b64(bits.slice(0, 32)), key: await Box.key(bits.slice(32)) };
+  }
+};
+
+// ---- storage: Cloud talks to the database functions in setup.sql, Local keeps the same behaviour inside one browser for the preview
+function Cloud(url, anon) {
+  const call = async (fn, body) => {
+    const r = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: anon, authorization: `Bearer ${anon}` }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || `HTTP ${r.status}`); return r.json();
+  };
+  return {
+    ptGet: code => call('mawzoon_pt_get', { p_code: code }), ptPut: (code, log, rev) => call('mawzoon_pt_put', { p_code: code, p_log: log, p_rev: rev }),
+    salt: () => call('mawzoon_doc_salt', {}), init: (salt, auth) => call('mawzoon_doc_init', { p_salt: salt, p_auth: auth }),
+    list: (auth, since) => call('mawzoon_doc_list', { p_auth: auth, p_since: since || null }),
+    put: (auth, code, meta, plan) => call('mawzoon_doc_put', { p_auth: auth, p_code: code, p_meta: meta, p_plan: plan }),
+    del: (auth, code) => call('mawzoon_doc_del', { p_auth: auth, p_code: code }),
+    restore: (auth, rows) => call('mawzoon_doc_restore', { p_auth: auth, p_rows: rows })
+  };
+}
+function Local(name) {
+  let db = null; try { db = JSON.parse(localStorage.getItem(name)); } catch (e) {}
+  db = db || { doc: null, rows: {}, n: 0 };
+  const save = () => { try { localStorage.setItem(name, JSON.stringify(db)); } catch (e) {} }, need = a => { if (!db.doc || db.doc.auth !== a) throw new Error('wrong passphrase'); };
+  return {
+    ptGet: async c => { const r = db.rows[c]; return r ? { plan: r.plan, log: r.log, rev: r.rev } : null; },
+    ptPut: async (c, log, rev) => { const r = db.rows[c]; if (!r) throw new Error('unknown code'); if (r.rev !== rev) return { rev: r.rev, ok: false }; r.log = log; r.rev++; r.at = ++db.n; save(); return { rev: r.rev, ok: true }; },
+    salt: async () => db.doc?.salt ?? null, init: async (salt, auth) => { if (db.doc) throw new Error('already set'); db.doc = { salt, auth }; save(); return true; },
+    list: async (a, since) => { need(a); return { now: db.n, rows: Object.entries(db.rows).filter(([, r]) => r.at > (since || 0)).map(([code, r]) => ({ code, ...r })) }; },
+    put: async (a, code, meta, plan) => { need(a); const r = db.rows[code] || { log: null, rev: 0 }; db.rows[code] = { ...r, meta, plan, at: ++db.n }; save(); return true; },
+    del: async (a, code) => { need(a); delete db.rows[code]; save(); return true; },
+    restore: async (a, rows) => { need(a); rows.forEach(r => { if (!db.rows[r.code]) db.rows[r.code] = { meta: r.meta, plan: r.plan, log: r.log, rev: r.rev || 0, at: ++db.n }; }); save(); return true; },
+    wipe: () => { db = { doc: null, rows: {}, n: 0 }; save(); }
+  };
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const digits = s => String(s ?? '').replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/\D/g, '');
+if (typeof module !== 'undefined') module.exports = { R, APPV, Rule, State, Box, Cloud, Local, dayOf, dayNo, addDays, digits, esc, DAY };
+
+</script>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+// The doctor's dashboard, in English like the rest of the doctor's side. mountDoctor(root, {api, base, now, preview, onPhone})
+const DOC = {
+  basal: ['Lantus', 'Basaglar', 'Toujeo', 'Tresiba'], meal: ['NovoRapid', 'Fiasp', 'Apidra', 'Humalog'], ins: ['Bedtime', 'Breakfast', 'Lunch', 'Dinner'],
+  col: { basic: ['Fasting', 'After breakfast', 'After lunch', 'After dinner'], corr: ['Before breakfast', 'Before lunch', 'Before dinner', 'Bedtime'] },
+  stop: { verylow: 'Glucose under 54', lows: 'Three lows or more in four weeks', floor0: 'Long-acting dose is down to half of what you wrote. The tool will not lower it further', again: 'Low twice at the same time of day', corr: 'Low after a correction dose', floor: 'Dose went below your lower limit', none: 'Problem at a time with no dose', top: 'Reached your maximum dose', stuck: 'Raised 3 times without improvement', sick: 'Reports illness, steroids, pregnancy or fasting', ceiling: 'Reached the daily ceiling you set' },
+  // amber: waits here for you, the patient goes on with the week
+  calm: { real2: 'Says the written dose is what is taken, but recorded less. Check which is right', basal: 'Glucose falls from bedtime to morning: long-acting dose not raised (overbasalization)', missed: 'Records less than the written dose: that dose was not raised', again2: 'Low twice in the week, at different times', floor: 'Dose below your lower limit', none: 'Problem at a time with no dose', top: 'Reached your maximum dose', stuck: 'Raised 3 times without improvement', ceiling: 'Reached the daily ceiling you set' }
+};
+function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone }) {
+  let D = null, P = new Map(), since = null, sel = null, form = null, q = '', flt = 'all', page = 0, err = '', timer = null, del = false, note = '', salt0 = '', bk = null;
+  const BKDAY = 'mawzoon_backup_at';
+  const backupAge = () => { try { const t = +localStorage.getItem(BKDAY) || 0; return t ? dayNo(today()) - dayNo(dayOf(t)) : null; } catch (e) { return null; } };
+  const dEn = s => new Date(dayNo(s) * DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), today = () => dayOf(now());
+  const ago = t => { const n = dayNo(today()) - dayNo(dayOf(t)); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
+  // what the doctor should know about each patient, worst first
+  function status(p) {
+    const s = p.st, pl = p.plan; if (!s) return { r: 3, g: 'wait', t: 'Has not opened the link yet' };
+    if (s.pend) return { r: 0, g: 'call', t: `Low now${s.pend.v ? `: ${s.pend.v}` : ''}, not finished answering` };
+    if (s.stop) return { r: 0, g: 'call', t: DOC.stop[s.stop] || 'Needs you' };
+    const re = s.hist.filter(h => h.k === 'real').pop(); if (re && now() - Date.parse(re.e + 'T00:00') < 14 * DAY) return { r: 1, g: 'rev', t: `Started again from the doses really taken: ${re.taken} a day, you wrote ${re.written}` };
+    if (s.wait) return { r: 0, g: 'rev', t: `Waiting for you to approve: ${s.wait.ch.map(c => `${DOC.ins[c.i]} ${c.from} to ${c.to}`).join(', ')}` };
+    if (s.flag) return { r: 1, g: 'rev', t: DOC.calm[s.flag] || 'Waiting for your review' };
+    const own = s.hist.at(-1); if (own?.k === 'self' && own.over && now() - Date.parse(own.e + 'T00:00') < 8 * DAY) return { r: 0, g: 'call', t: 'Set a dose above your limit' };
+    const lw = s.lows.filter(l => now() - l.t < 7 * DAY).pop(); if (lw) return { r: 1, g: 'low', t: `Low${lw.v ? ` ${lw.v}` : ''}, ${ago(lw.t)}` };
+    if (pl.pause) return { r: 4, g: 'ok', t: 'Changes paused by you' };
+    const lt = last(p); if (s.wk && dayNo(today()) - dayNo(lt ? dayOf(lt) : s.wk.s) >= 3) return { r: 2, g: 'quiet', t: `No readings for ${dayNo(today()) - dayNo(lt ? dayOf(lt) : s.wk.s)} days` };
+    if (!s.wk) return s.rest ? { r: 5, g: 'ok', t: `Reached the dose, next check ${dEn(s.rest)}` } : { r: 3, g: 'wait', t: 'Has not started a week' };
+    const n = dayNo(today()) - dayNo(s.wk.s); return { r: 4, g: 'ok', t: n < 0 ? 'Next week starts tomorrow' : n >= 7 ? 'Week finished, decision open' : `Day ${n + 1} of 7` };
+  }
+  const last = p => Math.max(0, ...Object.values(p.st?.wk?.r || {}).filter(x => x.v != null).map(x => x.t)) || (p.st?.hist.length && p.st.hist.at(-1).k !== 'doc' ? Date.parse(p.st.hist.at(-1).e + 'T12:00') : 0);
+  const inT = p => { let a = 0, b = 0; if (p.st) { const s = Rule.stats(p.plan, p.st.wk); a = s.ok; b = s.all; for (const h of p.st.hist.slice(-2)) if (h.all && b < 28) { a += h.ok; b += h.all; } } return b ? Math.round(100 * a / b) : null; };
+  async function load() {
+    const r = await api.list(D.auth, since); if (r.now) since = r.now;
+    await Promise.all(r.rows.map(async w => {
+      try { const m = await Box.open(D.key, 'meta' + w.code, w.meta), k = await Box.key(m.k); P.set(w.code, { code: w.code, m, plan: await Box.open(k, 'plan' + w.code, w.plan), st: w.log ? await Box.open(k, 'log' + w.code, w.log) : null, raw: w }); }
+      catch (e) { P.set(w.code, { code: w.code, bad: true }); }
+    })); return r.rows.length;
+  }
+  // One passphrase, one salt: the key is made from both, so a backup carries its salt and a restored project keeps the same key.
+  // That is what lets the whole thing move to another database, or another host, with every printed barcode still working.
+  async function login(pass, file) {
+    const salt = await api.salt();
+    if (file && file.salt) {
+      if (salt && salt !== file.salt) throw new Error('This backup belongs to another passphrase. Restore it into an empty database, or the records will not open.');
+      salt0 = file.salt; D = await Box.doctor(pass, salt0);
+      if (!salt) await api.init(salt0, D.auth);
+      await api.restore(D.auth, file.rows);
+    } else if (!salt) { if (pass.trim().length < 12) throw new Error('Use at least 12 characters, for example four words.'); salt0 = Box.rnd(16); D = await Box.doctor(pass, salt0); await api.init(salt0, D.auth); }
+    else { salt0 = salt; D = await Box.doctor(pass, salt); }
+    try { await load(); } catch (e) { D = null; throw e; }
+    timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  }
+  const refresh = async () => { if (!D) return; try { const n = await load(); err = ''; if (n && !form) draw(); } catch (e) { err = 'No connection. Showing the last data received.'; if (!form) draw(); } };
+  async function write(p, m, plan) { const k = await Box.key(m.k); await api.put(D.auth, p, await Box.seal(D.key, 'meta' + p, m), await Box.seal(k, 'plan' + p, plan)); await load(); }
+  const B = (a, t, v = '', c = '') => `<button type="button" class="${c}" data-a="${a}" data-v="${esc(v)}">${t}</button>`;
+  const link = p => `${base}#${p.code}${p.m.k}`;
+  const qr = t => { const x = qrcode(0, 'M'); x.addData(t, 'Byte'); x.make(); return x.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); };
+
+  const act = {
+    pick: c => { sel = c; form = null; del = false; draw(); root.querySelector('.det')?.scrollIntoView({ block: 'nearest' }); }, close: () => { sel = null; draw(); }, flt: v => { flt = flt === v ? 'all' : v; page = 0; draw(); }, page: v => { page = +v; draw(); },
+    add: () => { form = { nu: true }; sel = null; draw(); root.querySelector('#f_n').focus(); }, edit: () => { form = { p: P.get(sel) }; draw(); }, cancel: () => { form = null; draw(); },
+    save: saveForm, lock: () => { clearInterval(timer); D = null; P = new Map(); since = null; sel = form = null; draw(); }, refresh,
+    pause: async () => { const p = P.get(sel); await write(p.code, p.m, { ...p.plan, pause: !p.plan.pause }); draw(); },
+    copy: () => navigator.clipboard?.writeText(link(P.get(sel))).then(() => { note = 'Link copied'; draw(); note = ''; }).catch(() => {}),
+    del: async () => { if (!del) { del = true; return draw(); } await api.del(D.auth, sel); P.delete(sel); sel = null; del = false; draw(); },
+    phone: () => onPhone?.(P.get(sel)),
+    yes1: async () => { const p = P.get(sel), d = [...(p.st.dose || p.plan.start)]; p.st.wait.ch.forEach(c => { d[c.i] = c.to; }); await write(p.code, p.m, { ...p.plan, start: d, pv: now() }); draw(); },
+    no1: async () => { const p = P.get(sel); await write(p.code, p.m, { ...p.plan, start: [...(p.st.dose || p.plan.start)], pv: now() }); draw(); },
+    // the file holds the sealed rows and the salt, and nothing readable. Without the passphrase it opens nothing, so the passphrase is kept apart from it
+    backup: () => {
+      const rows = [...P.values()].filter(p => p.raw).map(p => ({ code: p.raw.code, meta: p.raw.meta, plan: p.raw.plan, log: p.raw.log, rev: p.raw.rev }));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'mawzoon', v: 2, at: new Date().toISOString(), salt: salt0, rows }, null, 1)], { type: 'application/json' }));
+      a.download = `mawzoon-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      try { localStorage.setItem(BKDAY, String(Date.now())); } catch (e) {}
+      note = `Saved ${rows.length} patients`; draw(); note = '';
+    },
+    restore: async v => {
+      if (v === 'pick') { root.querySelector('#bkf').click(); return; }
+      if (!bk) return; const n = bk.rows.length; await api.restore(D.auth, bk.rows); bk = null; await load(); note = `Restored ${n} patients`; draw(); note = '';
+    }
+  };
+  async function saveForm() {
+    const g = i => root.querySelector('#' + i), n = g('f_n').value.trim().replace(/\s+/g, ' '), id = digits(g('f_id').value), st = [0, 1, 2, 3].map(i => +digits(g('f_d' + i).value) || 0), mode = g('f_m').value, er = g('f_e');
+    const bad = n.split(' ').length < 3 ? 'Write the full name, three parts.' : !/^[12]\d{9}$/.test(id) ? 'The national ID is 10 digits and starts with 1 or 2.' : [...P.values()].some(p => p.m?.id === id && p.code !== form.p?.code) ? 'This ID is already on the list.' : !st.some(Boolean) ? 'Enter at least one dose.' : st.some(d => d > 100) ? 'A dose above 100 units is not accepted. Check the numbers.' : '';
+    if (bad) { er.textContent = bad; return; }
+    const old = form.p, kg = +digits(g('f_w').value) || 0, taken = g('f_a').checked, frail = g('f_x').checked, lv = mode === 'corr' ? +g('f_lv').value || Rule.level(st, kg, taken, frail) : 0;
+    if (kg && (kg < 20 || kg > 300)) { er.textContent = 'Check the weight.'; return; }
+    if (mode === 'corr' && !lv) { er.textContent = 'No correction is suggested for this patient. Choose a level yourself, or use the plan without correction.'; return; }
+    const cap = +digits(g('f_cap').value) || 0;
+    if (cap && cap < st.reduce((a, b) => a + b, 0)) { er.textContent = 'The maximum is below the doses you entered. Check it.'; return; }
+    const same = old && !g('f_new').checked, plan = { ...(same ? old.plan : {}), av: APPV, n, pv: same ? old.plan.pv : now(), mode: same ? old.plan.mode : mode, drug: [g('f_b').value, g('f_r').value], start: same ? old.plan.start : st, lv: same ? old.plan.lv : lv, max: +g('f_mx').value, pace: g('f_pc').value, kg, cap, confirm: g('f_cf').checked, pin: g('f_pn').checked ? id.slice(-4) : '', note: g('f_t').value.trim(), pause: same ? !!old.plan.pause : false };
+    if (same && (JSON.stringify(st) !== JSON.stringify(old.st?.dose || old.plan.start) || mode !== old.plan.mode || (mode === 'corr' && lv !== old.plan.lv))) { er.textContent = 'You changed the doses or the plan type. Tick "Start again from these doses" to send them.'; return; }
+    try { const code = old?.code || Box.rnd(16); await write(code, { ...(old?.m || {}), n, id, k: old?.m.k || Box.rnd(16), w: kg, a: taken, x: frail }, plan); form = null; sel = code; draw(); } catch (e) { er.textContent = 'Not saved: ' + e.message; }
+  }
+
+  function vForm() {
+    const p = form.p, l = p?.plan, d = p?.st?.dose || l?.start || ['', '', '', '']; 
+    const F = (id, lab, v, x = '') => `<label for="${id}">${lab}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`, S = (id, lab, o, v) => `<label for="${id}">${lab}<select id="${id}">${o.map(([a, b]) => `<option value="${a}" ${a === v ? 'selected' : ''}>${b}</option>`).join('')}</select></label>`;
+    return `<section class="det"><h2>${p ? 'Edit patient' : 'Add a patient'}</h2><div class="g2">${F('f_n', 'Full name (three parts)', p?.m.n || '', 'dir="rtl"')}${F('f_id', 'National ID', p?.m.id || '', 'inputmode="numeric" maxlength="10"')}</div>
+      <h3>Current doses, units</h3><div class="g4">${[1, 2, 3, 0].map(i => F('f_d' + i, DOC.ins[i], d[i], 'inputmode="numeric" maxlength="3"')).join('')}</div>
+      <div class="g2">${S('f_r', 'Meal insulin', DOC.meal.map(x => [x, x]), l?.drug[1])}${S('f_b', 'Bedtime insulin', DOC.basal.map(x => [x, x]), l?.drug[0])}
+      ${S('f_m', 'Plan type', [['corr', 'Before meals, with correction'], ['basic', 'Fasting and 2 h after meals']], l?.mode)}${S('f_mx', 'Dose increases allowed in one week', [['3', 'Up to 3'], ['2', 'Up to 2'], ['1', 'One only']], String(l?.max || 3))}${S('f_pc', 'Pace after a low', [['care', 'Careful: waits a week after two lows, ignores one-off snacks'], ['fast', 'Faster: only the week of the low']], l?.pace === 'fast' ? 'fast' : 'care')}${F('f_w', 'Weight, kg', p?.m.w || '', 'inputmode="numeric" maxlength="3"')}${F('f_cap', 'Absolute maximum, total units a day', l?.cap || '', 'inputmode="numeric" maxlength="3"')}${S('f_lv', 'Correction, units per 50 above target', [['', 'Use the suggestion'], ...R.levels.map(x => [String(x[1]), String(x[1])])], l?.lv ? String(l.lv) : '')}</div>
+      <label class="ck"><input type="checkbox" id="f_a" ${p?.m.a === false ? '' : 'checked'}> Takes the prescribed doses regularly</label><label class="ck"><input type="checkbox" id="f_x" ${p?.m.x ? 'checked' : ''}> Older or frail, eGFR under 45, or recent lows</label><p id="f_s" class="hint"></p>
+      <label for="f_t">Your words to the patient (optional, Arabic)<textarea id="f_t" rows="2" dir="rtl">${esc(l?.note || '')}</textarea></label>
+      <label class="ck"><input type="checkbox" id="f_pn" ${l && l.pin === '' ? '' : 'checked'}> Ask the patient for the last 4 digits of the national ID when the link is opened on a new phone.</label>
+      <label class="ck"><input type="checkbox" id="f_cf" ${l && l.confirm === false ? '' : 'checked'}> Every dose change waits for my approval. Leave it on until this patient's suggestions have matched your own decisions for a few weeks.</label>
+      ${p ? '<label class="ck"><input type="checkbox" id="f_new"> Start again from these doses. New limits are set around them and the patient begins a new week.</label>' : '<input type="checkbox" id="f_new" checked hidden>'}
+      <p id="f_e" role="alert"></p><div class="row">${B('save', p ? 'Save' : 'Save and show the barcode', '', 'go')}${B('cancel', 'Cancel')}</div></section>`;
+  }
+  // the suggested correction, redrawn as the doses, weight and adherence are typed
+  function hint() {
+    const g = i => root.querySelector('#' + i), e = g('f_s'); if (!e) return; const d = [0, 1, 2, 3].map(i => +digits(g('f_d' + i).value) || 0), t = d.reduce((a, b) => a + b, 0), kg = +digits(g('f_w').value) || 0;
+    if (g('f_m').value !== 'corr' || !t) { e.textContent = ''; return; } const s = Rule.level(d, kg, g('f_a').checked, g('f_x').checked), use = +g('f_lv').value || s;
+    e.textContent = `${s ? `Suggested: ${s} per 50.` : 'No correction suggested.'} Total ${t} units a day${kg ? `, ${(t / kg).toFixed(2)} units/kg` : ''}.${kg ? '' : ' Add the weight for a closer figure.'}${g('f_a').checked ? '' : ' Never above 1, because the doses are not taken regularly.'}${(c => (c < Infinity ? ` Ceiling ${c} units a day.` : ' No ceiling: add the weight or write a maximum.'))(Rule.capTDD({ cap: +digits(g('f_cap').value) || 0, kg }))}${use ? ` Units to add: 151-200: ${Rule.units(use, 0)}, 201-250: ${Rule.units(use, 1)}, 251-300: ${Rule.units(use, 2)}, over 300: ${Rule.units(use, 3)} and stop there.` : ''}`;
+  }
+  const chE = h => (h.ch || []).map(x => `${DOC.ins[x.i]} ${x.from} to ${x.to}`).join(', ');
+  const kindEn = h => ({ real: `Started again from the doses really taken: ${chE(h)}`, wait: `Sent you for approval: ${chE({ ch: h.ask })}`, up: `Raised: ${chE(h)}${h.U ? `. Corrections were ${h.U} units a day` : ''}`, down: 'Lowered after a low: ' + chE(h), self: `Changed by the patient: ${chE(h)}${h.over ? ', above your limit' : ''}`, near: 'No change, some readings close to low', ok: 'No change, week in target', hold: 'No change, had a low', few: 'Not enough readings', cause: 'No change, fixing a cause first', keep: 'Kept the same doses', call: 'Told to stop raising and bring it to the visit', sick: 'Told to stop raising and bring it to the visit', doc: 'New doses from you' }[h.k] || h.k);
+  function vDet() {
+    const p = P.get(sel); if (!p) return ''; if (p.bad) return '<section class="det"><p>This record cannot be opened with this passphrase.</p></section>';
+    const s = p.st, x = status(p), C = DOC.col[p.plan.mode], w = s?.wk, z = w ? Rule.stats(p.plan, w) : null, dose = s?.dose || p.plan.start;
+    return `<section class="det"><div class="hd"><div><h2 dir="auto">${esc(p.m.n)}</h2><p>${esc(p.m.id)}</p></div>${B('close', 'Close')}</div><p class="st ${x.g}">${esc(x.t)}</p>
+      <div class="ds">${[1, 2, 3, 0].filter(i => p.plan.start[i]).map(i => `<div><span>${DOC.ins[i]}</span><b>${dose[i]}</b><small>${dose[i] !== p.plan.start[i] ? `your dose ${p.plan.start[i]}, ` : ''}max ${Rule.ladder(i, p.plan.start[i]).at(-1)}</small></div>`).join('')}</div>
+      <p class="hint">${(c => (c < Infinity ? `Daily ceiling ${c} units; ${dose.reduce((a, b) => a + b, 0)} now.` : 'No daily ceiling for this patient. Add the weight or a maximum in Edit.'))(Rule.capTDD(p.plan))} The tool never goes above it, whatever the readings say.${(t => (t && p.m.w ? ` Long-acting ${dose[0]} units: ${Math.round(100 * dose[0] / t)}% of the daily total, ${(dose[0] / p.m.w).toFixed(2)} units/kg.` : ''))(dose.reduce((a, b) => a + b, 0))}</p>
+      <p class="hint">Pace after a low: ${p.plan.pace === 'fast' ? '<b>faster</b>. Only the week of the low holds, the full share of the correction moves, and the middle day of the week is believed. Quicker to target, more lows.' : '<b>careful</b> (default). Two lows in two weeks hold the next week too, less of the correction moves after a low, and a rise is believed only when it repeats on most days of the week, so an uncovered snack does not buy a permanent raise.'} The floor, the ceiling and the ketone rules are the same either way.</p>
+      ${p.plan.mode === 'corr' ? `<p class="hint">Correction before meals: ${p.plan.lv} per 50 above target.${(v => (v !== p.plan.lv ? ` With the present doses the suggestion is ${v || 'none'}.` : ''))(Rule.level(dose, p.m.w, p.m.a !== false, p.m.x))} It changes only when you change it.</p>` : ''}
+      ${(g => (g ? `<h3>Since the start</h3><div class="ba"><div><span>${g.la === 'week' ? 'First week' : 'First 3 days'}</span><b>${g.a.avg}</b><small>${g.a.pct}% in target</small></div><div><span>${g.la === 'week' ? `Week ${g.w}` : 'Last 3 days'}</span><b>${g.b.avg}</b><small>${g.b.pct}% in target</small></div><div class="${g.b.avg < g.a.avg ? 'dn' : ''}"><span>Average change</span><b>${g.b.avg - g.a.avg > 0 ? '+' : ''}${g.b.avg - g.a.avg}</b><small>mg/dL</small></div></div>` : ''))(s && Rule.progress(p.plan, s))}
+      ${w ? `<h3>Week from ${dEn(w.s)}</h3><div class="scroll"><table class="log"><thead><tr><th>Day</th>${C.map((c, i) => `<th>${c}<small>high: over ${R.hi[p.plan.mode][i]}</small></th>`).join('')}</tr></thead><tbody>${[0, 1, 2, 3, 4, 5, 6].map(d => `<tr><th>${d + 1}</th>${[0, 1, 2, 3].map(c => { const v = w.r[`${d}-${c}`]; return `<td class="${v?.v != null ? Rule.kind(p.plan.mode, c, v.v) : ''}">${v ? (v.v ?? 'missed') : ''}${v?.u ? ` <small>+${v.u}</small>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>High days</th>${z.hi.map(n => `<td>${n}</td>`).join('')}</tr>${p.plan.mode === 'corr' ? `<tr><th>Correction units</th>${z.cu.map(n => `<td>${n || ''}</td>`).join('')}</tr>` : ''}</tfoot></table></div>` : ''}
+      ${(q => (q ? `<h3>Where glucose climbs</h3><div class="ba four">${[0, 1, 2, 3].map(i => `<div class="${q.E[i].length >= R.need && q.m[i] >= R.minRise ? 'up' : ''}"><span>${['Bedtime to fasting', 'Breakfast to lunch', 'Lunch to dinner', 'Dinner to bedtime'][i]}</span><b>${q.E[i].length ? (q.m[i] > 0 ? '+' : '') + Math.round(q.m[i]) : '-'}</b><small>${['Long-acting', 'Breakfast dose', 'Lunch dose', 'Dinner dose'][i]}, ${q.E[i].length} days</small></div>`).join('')}</div><p class="hint">Middle value over the week, with the effect of the correction added back. This is what decides which dose is raised.</p>` : ''))(w && p.plan.mode === 'corr' && z.all > 7 && Rule.rises(p.plan, w, dose))}
+      ${s?.hist.length ? `<h3>Decisions</h3><div class="scroll"><table class="hs"><thead><tr><th>Date</th><th>Decision</th><th>In target</th></tr></thead><tbody>${s.hist.slice(-10).reverse().map(h => `<tr><td>${dEn(h.e)}</td><td>${esc(kindEn(h))}</td><td>${h.all ? `${Math.round(100 * h.ok / h.all)}%` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${s?.wait ? `<div class="ask"><h3>The patient is waiting for your approval</h3><table class="hs"><tbody>${s.wait.ch.map(c => `<tr><td>${DOC.ins[c.i]}</td><td>${c.from} &rarr; <b>${c.to}</b></td></tr>`).join('')}</tbody></table><p class="hint">Sent ${dEn(s.wait.e)}. Approve sends the new doses to the patient and starts a new week around them. Decline keeps the present doses and starts a new week.</p><div class="row">${B('yes1', 'Approve these doses', '', 'go')}${B('no1', 'Decline, keep the present doses')}</div></div>` : ''}
+      <div class="row">${B('edit', 'Edit doses or note', '', 'go')}${B('pause', p.plan.pause ? 'Allow changes again' : 'Pause dose changes')}${onPhone ? B('phone', 'Open as this patient') : ''}</div>
+      <div class="qr">${qr(link(p))}<div><h3>Patient barcode</h3><p>The same code always opens this patient's page, also on a new phone. It holds no name and no ID, but whoever has it can open the page, so give it to the patient only.</p>${preview ? '<p><b>Preview: this code does not open a page yet.</b></p>' : ''}${B('copy', note || 'Copy link')}</div></div>
+      <div class="row">${B('del', del ? 'Press again to delete for good' : 'Delete patient', '', del ? 'bad' : 'txt')}</div></section>`;
+  }
+  function draw() {
+    if (!D) {
+      root.innerHTML = `<div class="doc" dir="ltr" lang="en"><form class="login"><h1>Mawzoon</h1><p>The passphrase opens the names and readings on this computer. It is not stored anywhere and cannot be recovered, so keep a written copy in a safe place.</p><label for="pp">Passphrase<input id="pp" type="password" autocomplete="current-password"></label><p id="pe" role="alert"></p><button class="go">Open</button>
+        <details class="rst"><summary>Restore from a backup file</summary><p class="hint">Use this on a new, empty database: pick the backup file, then type the passphrase it was made with. The patients, their plans and their barcodes come back exactly as they were.</p><input id="bkl" type="file" accept=".json,application/json"><p id="bn" class="hint"></p></details></form></div>`;
+      root.querySelector('form').onsubmit = async e => { e.preventDefault(); const b = root.querySelector('.go'), m = root.querySelector('#pe'); b.disabled = true; b.textContent = 'Opening'; try { await login(root.querySelector('#pp').value, bk); bk = null; draw(); } catch (x) { m.textContent = /wrong/.test(x.message) ? 'Wrong passphrase.' : x.message; b.disabled = false; b.textContent = 'Open'; } }; return;
+    }
+    const all = [...P.values()].filter(p => !p.bad).map(p => ({ p, x: status(p), l: last(p) })), cnt = g => all.filter(a => a.x.g === g).length, nq = digits(q), tq = q.trim();
+    const rows = all.filter(a => (flt === 'all' || a.x.g === flt) && (!tq || a.p.m.n.includes(tq) || (nq && a.p.m.id.includes(nq)))).sort((a, b) => a.x.r - b.x.r || b.l - a.l), N = 50, pages = Math.max(1, Math.ceil(rows.length / N)); page = Math.min(page, pages - 1);
+    const act_ = document.activeElement?.id === 'dq' ? root.querySelector('#dq').selectionStart : null;
+    root.innerHTML = `<div class="doc" dir="ltr" lang="en"><header><h1>Mawzoon<small> dose follow-up</small></h1><div class="row">${B('add', 'Add patient', '', 'go')}${preview ? '' : B('backup', note || (a => (a == null ? 'Backup' : a === 0 ? 'Backup (saved today)' : `Backup (${a} days ago)`))(backupAge()), '', (a => (a == null || a > 7 ? 'go' : ''))(backupAge()))}${preview ? '' : B('restore', 'Restore', 'pick')}<input id="bkf" type="file" accept=".json,application/json" hidden>${B('refresh', 'Refresh')}${B('lock', 'Lock')}</div></header>${err ? `<p class="er">${err}</p>` : ''}
+      <div class="kp">${[['call', 'Call today'], ['rev', 'For your review'], ['low', 'Low this week'], ['quiet', 'Stopped recording'], ['wait', 'Not started'], ['ok', 'On track']].map(([g, t]) => `<button type="button" class="${g}" data-a="flt" data-v="${g}" aria-pressed="${flt === g}"><b>${cnt(g)}</b><span>${t}</span></button>`).join('')}</div>
+      <div class="cols ${form || sel ? 'open' : ''}"><section class="lst"><label for="dq" class="sr">Search</label><input id="dq" type="search" placeholder="Search by name or ID" value="${esc(q)}" dir="auto"><table><thead><tr><th>Patient</th><th>Status</th><th>Average</th><th>Last reading</th></tr></thead><tbody>
+      ${rows.slice(page * N, page * N + N).map(({ p, x, l }) => { const g = p.st && Rule.progress(p.plan, p.st); return `<tr class="${sel === p.code ? 'on' : ''}"><td><button type="button" class="nm" data-a="pick" data-v="${p.code}"><span dir="auto">${esc(p.m.n)}</span><small>${esc(p.m.id)}</small></button></td><td><span class="st ${x.g}">${esc(x.t)}</span></td><td>${g ? `${g.a.avg} to <b>${g.b.avg}</b>` : ''}</td><td>${l ? ago(l) : ''}</td></tr>`; }).join('') || `<tr><td colspan="4">${all.length ? 'No patient matches.' : 'No patients yet. Press Add patient.'}</td></tr>`}</tbody></table>
+      ${pages > 1 ? `<div class="row pg">${page ? B('page', 'Previous', page - 1) : ''}<span>${page * N + 1} to ${Math.min(rows.length, page * N + N)} of ${rows.length}</span>${page < pages - 1 ? B('page', 'Next', page + 1) : ''}</div>` : ''}</section>${form ? vForm() : vDet()}</div></div>`;
+    hint(); if (act_ != null) { const e = root.querySelector('#dq'); e.focus(); try { e.setSelectionRange(act_, act_); } catch (x) {} }
+  }
+  root.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && act[b.dataset.a]) Promise.resolve(act[b.dataset.a](b.dataset.v)).catch(x => { err = 'Not saved: ' + x.message; draw(); }); });
+  const readBackup = f => new Promise((res, rej) => { const r = new FileReader(); r.onerror = () => rej(new Error('x')); r.onload = () => { try { const j = JSON.parse(r.result); if (!j || !Array.isArray(j.rows) || !j.salt) throw new Error('x'); res(j); } catch (x) { rej(x); } }; r.readAsText(f); });
+  root.addEventListener('change', async e => {
+    if (e.target.id !== 'bkf' && e.target.id !== 'bkl') return; const login = e.target.id === 'bkl', f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { bk = await readBackup(f); } catch (x) { bk = null; }
+    if (login) { root.querySelector('#bn').textContent = bk ? `${bk.rows.length} patients in this file, saved ${(bk.at || '').slice(0, 10)}. Now type the passphrase that was in use when it was made.` : 'This is not a Mawzoon backup file.'; return; }
+    if (!bk) { err = 'This is not a Mawzoon backup file.'; return draw(); }
+    if (bk.salt !== salt0) { bk = null; err = 'This backup was made with another passphrase. Open it with Restore on the lock screen of an empty database.'; return draw(); }
+    err = ''; try { await act.restore(); } catch (x) { err = 'Not restored: ' + x.message; draw(); }
+  });
+  root.addEventListener('input', e => { if (e.target.id === 'dq') { q = e.target.value; page = 0; draw(); } else if (form) hint(); });
+  draw(); return { login, draw, refresh, act, P, status, inT, write, get since() { return since; } };
+}
+
+</script>
+<script>
+// نسخة الصفحة: إن رُفع تحديث والمريض ما زال فاتحًا نسخة قديمة في جواله، يظهر شريط صغير يعرض عليه التحديث.
+// لا يحدّث من نفسه، ولا يقاطع ما يفعله المريض الآن، ولا يمنعه من العمل بلا إنترنت. ولا علاقة له بالمنطق ولا بالجرعات.
+{
+  const EN = document.documentElement.lang === 'en';
+  let shown = false, last = 0;
+  const show = v => {
+    if (shown) return; shown = true;
+    const b = document.createElement('div'); b.className = 'upb'; b.setAttribute('role', 'status');
+    b.innerHTML = `<span>${EN ? 'A newer version of this page is out.' : 'طلعت نسخة أحدث من الصفحة.'}</span><button type="button">${EN ? 'Update' : 'حدّث الصفحة'}</button>`;
+    b.querySelector('button').onclick = () => { const u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.toString()); };
+    document.body.appendChild(b);
+  };
+  const check = async () => {
+    const t = Date.now(); if (t - last < 36e5) return; last = t;
+    try {
+      const r = await fetch('version.json?t=' + t, { cache: 'no-store' }); if (!r.ok) return;
+      const j = await r.json(); if (j && j.v && j.v !== APPV) show(j.v);
+    } catch (e) { /* بلا إنترنت: الصفحة تكمل شغلها عادي */ }
+  };
+  addEventListener('load', check); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+}
+
+</script><script>mountDoctor(document.getElementById('app'),{api:Cloud(CFG.url,CFG.anon),base:location.href.replace(/[^/]*$/,'')})</script>
+</body></html>

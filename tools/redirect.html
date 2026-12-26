@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  صفحة التحويل: استخدمها فقط إذا نقلت موزون إلى عنوان جديد بعد أن وزّعت باركودات على المرضى.
+
+  الباركود المطبوع يحمل عنوان الصفحة القديم. هذه الصفحة تستقبل المريض على العنوان القديم
+  وترسله إلى الجديد ومعه رمزه كما هو، فتفتح صفحته ولا يحتاج باركودًا جديدًا.
+
+  الخطوات:
+  1. غيّر العنوان في السطر المكتوب فيه NEW إلى عنوان موزون الجديد (مع الشرطة المائلة في آخره).
+  2. ارفع هذا الملف باسم index.html مكان صفحة المريض القديمة، وأبقِ المستودع القديم موجودًا.
+  3. جرّب باركود مريض قديم بنفسك قبل أن تعتمد عليه.
+
+  الرمز الذي بعد علامة # لا يُرسل إلى أي خادم، لا القديم ولا الجديد: المتصفح وحده ينقله.
+-->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موزون</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>body{margin:0;font:18px/1.7 Cairo,Tahoma,sans-serif;color:#24393b;background:#e7f4f1;display:grid;place-items:center;min-height:100vh;text-align:center}div{padding:24px;max-width:28rem}a{color:#2b7a78}</style>
+</head><body>
+<div><h1>موزون</h1><p id="m">نحوّلك إلى صفحتك…</p><p><a id="g" href="#">افتح صفحتي</a></p></div>
+<script>
+  var NEW = "https://ضع-العنوان-الجديد-هنا/";          // NEW: العنوان الجديد، وفي آخره /
+  var h = location.hash || "";
+  var to = NEW + h;
+  document.getElementById('g').href = to;
+  if (/^#[\w-]{44}$/.test(h)) location.replace(to);
+  else document.getElementById('m').textContent = 'افتح الصفحة من الباركود اللي في خطتك.';
+</script>
+</body></html>
