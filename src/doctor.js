@@ -7,7 +7,7 @@ const DOC = {
   calm: { real2: 'Says the written dose is what is taken, but recorded less. Check which is right', basal: 'Glucose falls from bedtime to morning: long-acting dose not raised (overbasalization)', missed: 'Records less than the written dose: that dose was not raised', again2: 'Low twice in the week, at different times', floor: 'Dose below your lower limit', none: 'Problem at a time with no dose', top: 'Reached your maximum dose', stuck: 'Raised 3 times without improvement', ceiling: 'Reached the daily ceiling you set' }
 };
 function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone }) {
-  let D = null, P = new Map(), since = null, sel = null, form = null, q = '', flt = 'all', page = 0, err = '', timer = null, del = false, note = '', salt0 = '', bk = null, inc = null, msg = '', up = false;
+  let D = null, P = new Map(), since = null, sel = null, form = null, q = '', flt = 'all', page = 0, err = '', timer = null, del = false, note = '', salt0 = '', bk = null, inc = null, msg = '', up = false, vis = null;
   const BKDAY = 'mawzoon_backup_at';
   const backupAge = () => { try { const t = +localStorage.getItem(BKDAY) || 0; return t ? dayNo(today()) - dayNo(dayOf(t)) : null; } catch (e) { return null; } };
   const dEn = s => new Date(dayNo(s) * DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), today = () => dayOf(now());
@@ -80,9 +80,31 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
     root.querySelector('.det .arr')?.remove(); root.querySelector('.det')?.insertAdjacentHTML('afterbegin', `<div class="ask arr"><p>A new patient plan has arrived. This form is not saved yet.</p><div class="row">${B('inc', 'Leave this form and open the new plan')}</div></div>`); showForm();
   }
 
+  // ---- the visit summary: plain English lines like the notes of Raqeem, ready to paste under "Glucose Monitoring". No name in it
+  function visitText(p) {
+    const v = Rule.visit(p.plan, p.st, now()), d = s => s.split('-').reverse().join('-'), sum = a => a.reduce((x, y) => x + y, 0), corr = p.plan.mode === 'corr';
+    const one = (a, drug) => [a[0] && `${drug[0]} ${a[0]} units at bedtime`, sum(a.slice(1)) && `${drug[1]} ${['B', 'L', 'D'].map((k, i) => a[i + 1] && `${k} ${a[i + 1]}`).filter(Boolean).join(' / ')} units pre-meal`].filter(Boolean).join(', ') + ` (total ${sum(a)} units/day)`;
+    const was = one(v.start, v.drug0), is = one(v.now, v.drug), L = v.lows, o = [`Insulin self-adjustment follow-up (Mawzoon)${v.from ? `, ${d(v.from)} to ${d(today())}` : ''}:`];
+    o.push(`- Prescribed at start: ${was}`, was === is ? '- Current doses: unchanged' : `- Current doses: ${is}`);
+    const tg = `target 70-${R.hi[p.plan.mode][0]} ${corr ? 'before meals' : 'fasting'}, 70-180 ${corr ? 'at bedtime' : '2 hours after meals'}`;
+    if (v.a) o.push(`- Average SMBG: ${v.a.avg} mg/dL in the first week, ${v.b.avg} mg/dL in the latest week`, `- Readings in target: ${v.a.pct}% in the first week, ${v.b.pct}% in the latest week (${tg})`);
+    else if (v.b) o.push(`- Average SMBG: ${v.b.avg} mg/dL from ${v.b.n} readings, ${v.b.pct}% in target (${tg})`);
+    else o.push('- No glucose readings recorded');
+    if (L.n) o.push(`- Hypoglycemia (<70 mg/dL): ${L.n}${L.n >= 40 ? ' or more' : ''} recorded, ${L.very ? `${L.very} below 54` : 'none below 54'}${L.min != null ? `, lowest ${L.min} mg/dL` : ''}${L.blank ? `, ${L.blank} without a value` : ''}, last on ${d(L.last)}`);
+    else if (v.got) o.push('- Hypoglycemia (<70 mg/dL): none recorded');
+    if (v.want) o.push(`- Adherence to monitoring: ${v.got} of ${v.want} planned readings (${Math.round(100 * v.got / v.want)}%)${v.last ? `, last reading ${d(v.last)}` : ''}`);
+    if (v.short.length) o.push(`- Injected less than prescribed this week: ${v.short.map(i => DOC.ins[i].toLowerCase()).join(', ')} dose`);
+    if (p.st?.wait) o.push(`- Dose change awaiting approval: ${p.st.wait.ch.map(c => `${DOC.ins[c.i].toLowerCase()} ${c.from} to ${c.to} units`).join(', ')}`);
+    return o.join('\n');
+  }
+
   const act = {
+    visit: async () => {
+      const code = sel, text = visitText(P.get(code)); let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+      vis = { code, text, ok }; draw(); if (!ok && sel === code && !form) { const e = root.querySelector('.vis pre'), s = getSelection(); s.removeAllRanges(); s.selectAllChildren(e); }
+    },
     inc: () => { if (inc) take(inc); },
-    pick: c => { sel = c; form = null; del = false; msg = ''; draw(); root.querySelector('.det')?.scrollIntoView({ block: 'nearest' }); }, close: () => { sel = null; msg = ''; draw(); }, flt: v => { flt = flt === v ? 'all' : v; page = 0; draw(); }, page: v => { page = +v; draw(); },
+    pick: c => { sel = c; form = null; del = false; msg = ''; vis = null; draw(); root.querySelector('.det')?.scrollIntoView({ block: 'nearest' }); }, close: () => { sel = null; msg = ''; draw(); }, flt: v => { flt = flt === v ? 'all' : v; page = 0; draw(); }, page: v => { page = +v; draw(); },
     add: () => { form = { nu: true }; sel = null; draw(); root.querySelector('#f_n').focus(); }, edit: () => { form = { p: P.get(sel) }; draw(); }, cancel: () => { form = null; if (inc) return take(inc); draw(); },
     save: saveForm, lock: () => { clearInterval(timer); D = null; up = false; P = new Map(); since = null; sel = form = inc = null; msg = ''; draw(); }, refresh,
     pause: async () => { const p = P.get(sel); await write(p.code, p.m, { ...p.plan, pause: !p.plan.pause }); draw(); },
@@ -113,7 +135,7 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
     if (mode === 'corr' && !lv) { er.textContent = 'No correction is suggested for this patient. Choose a level yourself, or use the plan without correction.'; return; }
     const cap = +digits(g('f_cap').value) || 0;
     if (cap && cap < st.reduce((a, b) => a + b, 0)) { er.textContent = 'The maximum is below the doses you entered. Check it.'; return; }
-    const same = old && !g('f_new').checked, plan = { ...(same ? old.plan : {}), av: APPV, n, pv: same ? old.plan.pv : now(), mode: same ? old.plan.mode : mode, drug: [g('f_b').value, g('f_r').value], start: same ? old.plan.start : st, lv: same ? old.plan.lv : lv, max: +g('f_mx').value, pace: g('f_pc').value, kg, cap, confirm: g('f_cf').checked, pin: g('f_pn').checked ? id.slice(-4) : '', note: g('f_t').value.trim(), pause: same ? !!old.plan.pause : false };
+    const same = old && !g('f_new').checked, plan = { ...(same ? old.plan : {}), av: APPV, n, pv: same ? old.plan.pv : now(), mode: same ? old.plan.mode : mode, drug: [g('f_b').value, g('f_r').value], start: same ? old.plan.start : st, lv: same ? old.plan.lv : lv, max: +g('f_mx').value, pace: g('f_pc').value, kg, cap, confirm: g('f_cf').checked, pin: g('f_pn').checked ? id.slice(-4) : '', note: g('f_t').value.trim(), pause: same ? !!old.plan.pause : false, ...(same ? {} : { base: { t: now(), d: st, drug: [g('f_b').value, g('f_r').value] } }) };
     if (same && (JSON.stringify(st) !== JSON.stringify(old.st?.dose || old.plan.start) || mode !== old.plan.mode || (mode === 'corr' && lv !== old.plan.lv))) { er.textContent = 'You changed the doses or the plan type. Tick "Start again from these doses" to send them.'; return; }
     try { const code = old?.code || Box.rnd(16); await write(code, { ...(old?.m || {}), ...(form.inc?.who.file ? { file: form.inc.who.file } : {}), n, id, k: old?.m.k || Box.rnd(16), w: kg, a: taken, x: frail }, plan); form = null; sel = code; msg = ''; if (inc) return take(inc); draw(); } catch (e) { er.textContent = 'Not saved: ' + e.message; }
   }
@@ -166,6 +188,7 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
       <p class="hint">${(c => (c < Infinity ? `Daily ceiling ${c} units; ${dose.reduce((a, b) => a + b, 0)} now.` : 'No daily ceiling for this patient. Add the weight or a maximum in Edit.'))(Rule.capTDD(p.plan))} The tool never goes above it, whatever the readings say.${(t => (t && p.m.w ? ` Long-acting ${dose[0]} units: ${Math.round(100 * dose[0] / t)}% of the daily total, ${(dose[0] / p.m.w).toFixed(2)} units/kg.` : ''))(dose.reduce((a, b) => a + b, 0))}</p>
       <p class="hint">Pace after a low: ${p.plan.pace === 'fast' ? '<b>faster</b>. Only the week of the low holds, the full share of the correction moves, and the middle day of the week is believed. Quicker to target, more lows.' : '<b>careful</b> (default). Two lows in two weeks hold the next week too, less of the correction moves after a low, and a rise is believed only when it repeats on most days of the week, so an uncovered snack does not buy a permanent raise.'} The floor, the ceiling and the ketone rules are the same either way.</p>
       ${p.plan.mode === 'corr' ? `<p class="hint">Correction before meals: ${p.plan.lv} per 50 above target.${(v => (v !== p.plan.lv ? ` With the present doses the suggestion is ${v || 'none'}.` : ''))(Rule.level(dose, p.m.w, p.m.a !== false, p.m.x))} It changes only when you change it.</p>` : ''}
+      <div class="row">${B('visit', 'Copy visit summary', '', 'go')}</div>${vis?.code === sel ? `<div class="ask vis" role="status"><p><b>${vis.ok ? 'Copied.' : 'Copying was blocked here. The text is selected, press Ctrl+C.'}</b> In Raqeem, paste it in the Notes box under Glucose Monitoring.</p><pre dir="ltr">${esc(vis.text)}</pre></div>` : ''}
       ${(g => (g ? `<h3>Since the start</h3><div class="ba"><div><span>${g.la === 'week' ? 'First week' : 'First 3 days'}</span><b>${g.a.avg}</b><small>${g.a.pct}% in target</small></div><div><span>${g.la === 'week' ? `Week ${g.w}` : 'Last 3 days'}</span><b>${g.b.avg}</b><small>${g.b.pct}% in target</small></div><div class="${g.b.avg < g.a.avg ? 'dn' : ''}"><span>Average change</span><b>${g.b.avg - g.a.avg > 0 ? '+' : ''}${g.b.avg - g.a.avg}</b><small>mg/dL</small></div></div>` : ''))(s && Rule.progress(p.plan, s))}
       ${w ? `<h3>Week from ${dEn(w.s)}</h3><div class="scroll"><table class="log"><thead><tr><th>Day</th>${C.map((c, i) => `<th>${c}<small>high: over ${R.hi[p.plan.mode][i]}</small></th>`).join('')}</tr></thead><tbody>${[0, 1, 2, 3, 4, 5, 6].map(d => `<tr><th>${d + 1}</th>${[0, 1, 2, 3].map(c => { const v = w.r[`${d}-${c}`]; return `<td class="${v?.v != null ? Rule.kind(p.plan.mode, c, v.v) : ''}">${v ? (v.v ?? 'missed') : ''}${v?.u ? ` <small>+${v.u}</small>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>High days</th>${z.hi.map(n => `<td>${n}</td>`).join('')}</tr>${p.plan.mode === 'corr' ? `<tr><th>Correction units</th>${z.cu.map(n => `<td>${n || ''}</td>`).join('')}</tr>` : ''}</tfoot></table></div>` : ''}
       ${(q => (q ? `<h3>Where glucose climbs</h3><div class="ba four">${[0, 1, 2, 3].map(i => `<div class="${q.E[i].length >= R.need && q.m[i] >= R.minRise ? 'up' : ''}"><span>${['Bedtime to fasting', 'Breakfast to lunch', 'Lunch to dinner', 'Dinner to bedtime'][i]}</span><b>${q.E[i].length ? (q.m[i] > 0 ? '+' : '') + Math.round(q.m[i]) : '-'}</b><small>${['Long-acting', 'Breakfast dose', 'Lunch dose', 'Dinner dose'][i]}, ${q.E[i].length} days</small></div>`).join('')}</div><p class="hint">Middle value over the week, with the effect of the correction added back. This is what decides which dose is raised.</p>` : ''))(w && p.plan.mode === 'corr' && z.all > 7 && Rule.rises(p.plan, w, dose))}

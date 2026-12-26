@@ -184,3 +184,20 @@ console.log(`${n - f} of ${n} passed`);
   eq([rd({ patient: { name: 'ن', id: '99', kg: 9999, egfr: '12' } }).who], [{ n: 'ن', id: '', file: '', kg: 0, age: 0, type: '', egfr: 0, lows: false, unaware: false }], 'a wrong ID or weight is left empty');
   console.log(n - f, 'of', n, 'passed, with the link');
 }
+
+// ---- the visit summary
+{
+  const day = s => new Date(s + 'T12:00').getTime(), T = day('2027-02-10'), base = { t: day('2027-01-20'), d: [22, 8, 10, 9], drug: ['Lantus', 'NovoRapid'] };
+  const p = { pv: 7, mode: 'corr', start: [24, 8, 10, 9], drug: ['Lantus', 'NovoRapid'], base }, H = (k, s, e, all, avg, ok, o = {}) => ({ k, s, e, all, sum: avg * all, ok, dose: [22, 8, 10, 9], ...o });
+  const st = { ...State.fresh(p), dose: [24, 8, 10, 10], hist: [H('up', '2027-01-01', '2027-01-07', 28, 300, 0), H('doc', undefined, '2027-01-20', undefined, 0, undefined), H('up', '2027-01-20', '2027-01-26', 28, 200, 7), H('down', '2027-01-27', '2027-01-30', 13, 150, 9), H('ok', '2027-01-31', '2027-02-06', 20, 140, 16, { xh: 2 })],
+    lows: [{ t: day('2027-01-05'), v: 40 }, { t: day('2027-01-30'), v: 52 }, { t: day('2027-01-31'), v: null }, { t: day('2027-02-01'), v: 66 }], wk: { s: '2027-02-08', r: { '0-0': { v: 100, t: day('2027-02-08') }, '1-0': { v: 120, t: day('2027-02-09') }, '2-0': { v: 110, t: T }, '2-1': { v: null, t: T } }, low: [] } };
+  let v = Rule.visit(p, st, T);
+  eq([v.from, v.start, v.now], ['2027-01-20', [22, 8, 10, 9], [24, 8, 10, 10]], 'from the last plan the doctor wrote');
+  eq([v.a, v.b], [{ s: '2027-01-20', avg: 200, pct: 25, n: 28 }, { s: '2027-01-31', avg: 140, pct: 70, n: 20 }], 'first and latest full week, a high on an unusual day is not in target');
+  eq(v.lows, { n: 3, very: 1, blank: 1, min: 52, last: '2027-02-01' }, 'lows of this period only'); eq([v.got, v.want, v.last], [64, 28 + 13 + 28 + 9, '2027-02-10'], 'readings kept against planned, today counted only as far as it went');
+  v = Rule.visit(p, { ...st, pv: 6 }, T); eq([v.now, v.last], [[24, 8, 10, 9], '2027-02-06'], 'a new plan the patient has not opened: the doses of the plan');
+  v = Rule.visit(p, null, T); eq([v.got, v.want, v.a, v.b, v.lows.n, v.now], [0, 0, null, null, 0, [24, 8, 10, 9]], 'never opened');
+  v = Rule.visit({ ...p, base: undefined }, { ...st, hist: st.hist.slice(2), wk: null }, T); eq([v.from, v.start, v.a.avg], ['2027-01-20', [22, 8, 10, 9], 200], 'a patient from before this version starts at the first record');
+  v = Rule.visit(p, { ...st, hist: [], lows: [], wk: { s: '2027-02-09', r: { '0-0': { v: 180, t: T, x: 'food' } }, low: [] } }, T); eq([v.a, v.b, v.want], [null, { s: '2027-02-09', avg: 180, pct: 0, n: 1 }, 4], 'a few readings: one line');
+  console.log(n - f, 'of', n, 'passed, with the visit summary');
+}

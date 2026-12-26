@@ -43,6 +43,7 @@ table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto}.sr{position:a
 .ask{background:var(--peach);border-radius:12px;padding:12px 14px;margin:14px 0}
 
 .rst{margin-top:6px}.rst summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.rst input[type=file]{border:0;padding:0}
+.vis pre{white-space:pre-wrap;font:15px/1.55 "IBM Plex Sans","Segoe UI",sans-serif;background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0 0;user-select:all}
 .inc ul{margin:4px 0;padding-inline-start:22px}.inc h3{margin-top:0}.inc p{margin-top:6px}
 
 /* ---- الشكل: يُقرأ بعد ما فوقه فيغلبه، ولا يمس أي سطر من المنطق المختبر.
