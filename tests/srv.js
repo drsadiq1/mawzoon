@@ -8,7 +8,7 @@ http.createServer((q, s) => {
   if (!m) {
     const f = (process.env.APPDIR || __dirname + '/../app') + (q.url === '/' ? '/index.html' : q.url.split('?')[0]);
     let t = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
-    t = t.replace('url: "", anon: ""', 'url: location.origin, anon: "x"');
+    t = t.replace(/const CFG = \{[^}]*\}/, 'const CFG = { url: location.origin, anon: "x" }'); // never the real database
     s.writeHead(t ? 200 : 404, { 'content-type': 'text/html; charset=utf-8' }); return s.end(t);
   }
   let b = '';
