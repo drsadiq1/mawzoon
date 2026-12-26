@@ -3,10 +3,9 @@
 # keepalive.txt on every run, because GitHub switches off scheduled jobs in a repository that has had
 # no activity for 60 days, and its own commit counts as activity.
 #
-# Set these two repository variables once, in Settings > Secrets and variables > Actions > Variables:
-#   SUPABASE_URL   https://xxxxxxxx.supabase.co
-#   SUPABASE_ANON  the anon public key
-# Both are public by design: they are already inside the pages, and the data is sealed before it is sent.
+# It needs no settings at all: it reads the project address and the public key out of app/index.html,
+# the same two values the pages themselves use, so there is nothing to keep in step by hand. Both are
+# public by design: they are already inside the pages, and the data is sealed before it is sent.
 name: keepalive
 on:
   schedule:
@@ -20,11 +19,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ask the database one harmless question
-        env:
-          URL: ${{ vars.SUPABASE_URL }}
-          KEY: ${{ vars.SUPABASE_ANON }}
         run: |
-          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Set SUPABASE_URL and SUPABASE_ANON first (Settings > Variables)."; exit 1; fi
+          line=$(grep -o 'const CFG = {[^}]*}' app/index.html | head -1)
+          URL=$(echo "$line" | sed -n 's/.*url: "\([^"]*\)".*/\1/p')
+          KEY=$(echo "$line" | sed -n 's/.*anon: "\([^"]*\)".*/\1/p')
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Put the project address and the public key in app/index.html first (step 2 in SETUP.md)."; exit 1; fi
           code=$(curl -sS -o /tmp/out -w '%{http_code}' -X POST "$URL/rest/v1/rpc/mawzoon_ping" \
             -H "apikey: $KEY" -H "authorization: Bearer $KEY" -H 'content-type: application/json' -d '{}')
           echo "HTTP $code"; cat /tmp/out; echo
