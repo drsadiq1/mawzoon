@@ -125,6 +125,8 @@ table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto}.sr{position:a
 .upb{position:fixed;inset-inline:0;bottom:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--mint);border-top:2px solid var(--pri);padding:8px 12px;font-weight:700}
 .upb button{min-height:44px;background:var(--pri);color:#fff;border-color:var(--pri)}
 @media print{.upb{display:none}}
+.g2 label{align-content:start}
+.why{display:block;color:var(--soft);font-size:14px;font-weight:400;line-height:1.4;margin-top:4px}
 </style></head><body>
 <div id="app"></div><script>
 // filled in once, after the database is made. Both values are public by design; the data itself is sealed
@@ -170,10 +172,13 @@ const R = {
   riseQ: { care: .25, fast: .5 },
   // a plan that arrives from Raqeem ticks "older or frail" by itself from these, which only makes the suggested correction smaller.
   // under 18, or an eGFR under 15, only writes a warning: SPEC.md section 2 leaves children and dialysis out
-  link: { older: 65, egfr: 45, child: 18, dialysis: 15 }
+  link: { older: 65, egfr: 45, child: 18, dialysis: 15 },
+  // the choices suggested for a patient that arrives from Raqeem (Rule.suggest). 'fast' needs every one of these to be recorded and
+  // good: HbA1c at least this high, eGFR at least this good, and doses still at or under this many units for each kilogram
+  auto: { a1c: 9, egfr: 60, perKg: .7, max: { frail: 1, care: 2, fast: 3 } }
 };
 // نسخة الأداة. تتغير مع كل تحديث يُرفع، ويُكتب الرقم في app/version.json، فتعرف الصفحة المفتوحة في جوال المريض أن فيه أحدث منها
-const APPV = '1.1.0';
+const APPV = '1.2.0';
 const DAY = 864e5;
 const dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dayNo = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / DAY); };
@@ -200,6 +205,18 @@ const Rule = {
     const w = kg * R.perKg, safe = lv => R.rows.every((g, r) => g - Rule.units(lv, r) * 1800 / t >= R.low);
     if (w > t && at((t + w) / 2) > i && safe(R.levels[i + 1][1])) i++;
     if (!taken) i = Math.min(i, 1); if (frail) i--; return i < 0 ? 0 : R.levels[i][1];
+  },
+  // the starting choices for a new patient, from what the other tool knows (Link.read().who) and the doses in the form. Only a suggestion:
+  // the doctor sees the reason beside each one and can change it. Anything not recorded counts on the careful side
+  suggest(w, doses, kg = 0) {
+    const A = R.auto, t = doses.reduce((a, b) => a + b, 0), perKg = kg && t ? t / kg : 0, taken = !w.missed, u = x => `${x.toFixed(2)} units/kg`;
+    const risk = [w.age >= R.link.older && `age ${w.age}`, w.egfr && w.egfr < R.link.egfr && `eGFR ${w.egfr}`, w.lows && 'recent lows', w.unaware && 'does not feel lows'].filter(Boolean), frail = risk.length > 0;
+    const t1 = /^(type 1|lada)$/i.test(w.type);
+    const no = [...risk, !taken && 'doses are missed', w.type && !t1 && w.type, w.age && w.age < R.link.child && `age ${w.age}`, w.egfr >= R.link.egfr && w.egfr < A.egfr && `eGFR ${w.egfr}`, !w.lows && w.hypo === 'rare' && 'a low now and then', w.a1c && w.a1c < A.a1c && `HbA1c ${w.a1c}%`, perKg > A.perKg && u(perKg)].filter(Boolean);
+    const blank = [!w.type && 'type of diabetes', !w.age && 'age', !kg && 'weight', !t && 'doses', !w.a1c && 'HbA1c', !w.egfr && 'eGFR', !w.lows && !w.hypo && 'how often lows happen'].filter(Boolean);
+    const pace = no.length || blank.length ? 'care' : 'fast', small = t > 0 && !Rule.level(doses, kg, taken, frail);
+    const mode = t && !(doses[1] + doses[2] + doses[3]) ? 'basic' : small ? 'basic' : 'corr';
+    return { pace, max: A.max[frail ? 'frail' : pace], mode, frail, taken, risk, small: small && mode === 'basic', why: pace === 'fast' ? [`HbA1c ${w.a1c}%`, 'no lows', `eGFR ${w.egfr}`, `age ${w.age}`, u(perKg)] : no, blank };
   },
   kind: (mode, c, v) => (v < R.low ? 'l' : v > R.hi[mode][c] ? 'h' : 'ok'),
   // what to inject now, in the plan with correction: the reading before a meal goes with that meal, the bedtime reading with the bedtime dose

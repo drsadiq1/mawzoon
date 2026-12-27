@@ -10,10 +10,10 @@ let n = 0, f = 0; const ok = (c, m) => { n++; if (!c) { f++; console.log('FAIL',
   await d.fill('#pp', 'short'); await d.click('.go'); await d.waitForFunction(() => /12 characters/.test(document.querySelector('#pe').textContent));
   await d.fill('#pp', 'four words like these'); await d.click('.go'); await d.waitForSelector('.kp');
   await d.click('[data-a=add]');
-  for (const [k, v] of Object.entries({ f_n: 'محمد أحمد', f_id: '1000000001', f_d1: '8', f_d2: '10', f_d3: '10', f_d0: '22', f_w: '100', f_t: '<img src=x onerror=alert(1)> ركّز' })) await d.fill('#' + k, v);
+  for (const [k, v] of Object.entries({ f_n: ' ', f_id: '1000000001', f_d1: '8', f_d2: '10', f_d3: '10', f_d0: '22', f_w: '100', f_t: '<img src=x onerror=alert(1)> ركّز' })) await d.fill('#' + k, v);
   await d.selectOption('#f_m', 'corr'); await d.uncheck('#f_cf');
   ok(/Suggested: 1 per 50/.test(await d.textContent('#f_s')), 'suggest: ' + await d.textContent('#f_s'));
-  await d.click('.det .go'); ok(/three parts/.test(await d.textContent('#f_e')), 'name check');
+  await d.click('.det .go'); ok(/Write the name/.test(await d.textContent('#f_e')), 'name check');
   await d.fill('#f_n', 'محمد أحمد التجريبي'); await d.click('.det .go'); await d.waitForSelector('.qr svg');
   const png = PNG.sync.read(await d.locator('.qr svg').screenshot()), L = jsQR(Uint8ClampedArray.from(png.data), png.width, png.height)?.data;
   ok(/#[\w-]{44}$/.test(L || ''), 'QR reads: ' + L);

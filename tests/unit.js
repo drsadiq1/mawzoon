@@ -181,8 +181,20 @@ console.log(`${n - f} of ${n} passed`);
   none({ basal: { name: 'Lantus', units: 22, time: 'morning' } }, /morning/, 'morning'); none({ basal: { name: 'Lantus', units: 22 } }, /time/, 'no time'); none({ basal: { name: 'NPH', units: 22, time: 'bedtime' } }, /NPH/, 'another insulin'); none({ meal: { name: 'constructor', breakfast: 5 } }, /does not fit/, 'odd name');
   none({ patient: { name: 'ن س ع', type: 'Gestational' } }, /pregnancy/, 'gestational'); none({ stop: [{ code: 'text', detail: 'Lantus: 20-22 units' }] }, /20-22/, 'stopped by the sender, even with doses beside it'); none({ stop: [{ code: 'later', detail: 'z' }] }, /could not be read. z/, 'a reason this page does not know'); none({ stop: [{ code: 'toString' }] }, /could not/, 'odd code'); none({ stop: [null] }, /could not/, 'odd stop');
   eq([rd({ readings: [{ at: 1, v: 120 }], extra: 1 }).doses, rd({ note: [{ code: 'later' }] }).note], [[22, 8, 10, 9], []], 'fields added later are ignored, not refused');
-  eq([rd({ patient: { name: 'ن', id: '99', kg: 9999, egfr: '12' } }).who], [{ n: 'ن', id: '', file: '', kg: 0, age: 0, type: '', egfr: 0, lows: false, unaware: false }], 'a wrong ID or weight is left empty');
+  eq([rd({ patient: { name: 'ن', id: '99', kg: 9999, egfr: '12' } }).who], [{ n: 'ن', id: '', file: '', kg: 0, age: 0, type: '', egfr: 0, lows: false, unaware: false, a1c: 0, hypo: '', missed: false }], 'a wrong ID or weight is left empty');
   console.log(n - f, 'of', n, 'passed, with the link');
+
+  // the suggested choices: faster only when everything is recorded and good, careful for anything else
+  const all = { age: 34, type: 'Type 1', egfr: 95, a1c: 10.2, hypo: 'none', lows: false, unaware: false, missed: false }, D = [22, 8, 10, 9], g = (o = {}, d = D, kg = 82) => { const s = Rule.suggest({ ...all, ...o }, d, kg); return [s.pace, s.max, s.mode, s.frail]; };
+  eq(g(), ['fast', 3, 'corr', false], 'everything known and good');
+  for (const [o, m] of [[{ age: 0 }, 'age'], [{ type: '' }, 'type'], [{ egfr: 0 }, 'eGFR'], [{ a1c: 0 }, 'HbA1c'], [{ hypo: '' }, 'lows']]) eq(g(o), ['care', 2, 'corr', false], 'not recorded: ' + m);
+  eq(g({}, D, 0), ['care', 2, 'corr', false], 'not recorded: weight');
+  for (const o of [{ age: 17 }, { type: 'Type 2' }, { egfr: 59 }, { a1c: 8.9 }, { hypo: 'rare' }, { missed: true }]) eq(g(o), ['care', 2, 'corr', false], 'careful: ' + JSON.stringify(o));
+  eq(g({}, D, 60), ['care', 2, 'corr', false], 'careful: over 0.7 units/kg');
+  for (const o of [{ age: 65 }, { egfr: 44 }, { lows: true }, { unaware: true }]) eq(g(o), ['care', 1, 'corr', true], 'at risk: ' + JSON.stringify(o));
+  eq(g({}, [22, 0, 0, 0])[2], 'basic', 'no meal insulin'); eq([g({}, [5, 3, 3, 3])[2], Rule.level([5, 3, 3, 3], 82, true, false)], ['basic', 0], 'too few units for a correction step'); eq(g({}, [0, 0, 0, 0]), ['care', 2, 'corr', false], 'no doses yet');
+  eq(Rule.suggest({}, D, 0).pace, 'care', 'nothing known'); eq(rd({ patient: { ...good().patient, a1c: 9.4, hypo: 'x', missed: true } }).who.hypo, '', 'an unknown word is not used');
+  console.log(n - f, 'of', n, 'passed, with the suggested choices');
 }
 
 // ---- the visit summary

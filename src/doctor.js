@@ -63,7 +63,7 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
     const r = Link.read(x, now()); inc = null; err = r.err || ''; msg = ''; if (r.err) return draw();
     const w = r.who, all = [...P.values()].filter(p => p.m), p = all.find(q => w.id && q.m.id === w.id) || (w.file && all.find(q => q.m.file === w.file && (!w.id || !q.m.id)));
     del = false; q = ''; flt = 'all';
-    if (!p) { form = { nu: true, inc: r, twin: all.some(q => w.n && q.m.n === w.n) }; sel = null; draw(); return showForm(); }
+    if (!p) { form = { nu: true, inc: r, twin: all.some(q => w.n && q.m.n === w.n && (!w.id || w.n.includes(' '))) }; sel = null; draw(); return showForm(); }
     const have = p.st?.dose || p.plan.start; sel = p.code; form = null;
     if (r.doses && (JSON.stringify(r.doses) !== JSON.stringify(have) || r.drug.some((d, i) => d && d !== p.plan.drug[i]))) { form = { p, inc: r }; draw(); return showForm(); }
     msg = r.doses ? `Already in Mawzoon with the same doses as ${r.from}. Nothing to change.` : `Already in Mawzoon. The doses in ${r.from} were not used, and nothing changed here. ${r.stop.join(' ')}`;
@@ -128,7 +128,7 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
   };
   async function saveForm() {
     const g = i => root.querySelector('#' + i), n = g('f_n').value.trim().replace(/\s+/g, ' '), id = digits(g('f_id').value), st = [0, 1, 2, 3].map(i => +digits(g('f_d' + i).value) || 0), mode = g('f_m').value, er = g('f_e');
-    const bad = n.split(' ').length < 3 ? 'Write the full name, three parts.' : !/^[12]\d{9}$/.test(id) ? 'The national ID is 10 digits and starts with 1 or 2.' : [...P.values()].some(p => p.m?.id === id && p.code !== form.p?.code) ? 'This ID is already on the list.' : !st.some(Boolean) ? 'Enter at least one dose.' : st.some(d => d > 100) ? 'A dose above 100 units is not accepted. Check the numbers.' : '';
+    const bad = !n ? 'Write the name of the patient.' : !/^[12]\d{9}$/.test(id) ? 'The national ID is 10 digits and starts with 1 or 2.' : [...P.values()].some(p => p.m?.id === id && p.code !== form.p?.code) ? 'This ID is already on the list.' : !st.some(Boolean) ? 'Enter at least one dose.' : st.some(d => d > 100) ? 'A dose above 100 units is not accepted. Check the numbers.' : '';
     if (bad) { er.textContent = bad; return; }
     const old = form.p, kg = +digits(g('f_w').value) || 0, taken = g('f_a').checked, frail = g('f_x').checked, lv = mode === 'corr' ? +g('f_lv').value || Rule.level(st, kg, taken, frail) : 0;
     if (kg && (kg < 20 || kg > 300)) { er.textContent = 'Check the weight.'; return; }
@@ -143,14 +143,14 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
   function vForm() {
     const p = form.p, x = form.inc, w = x?.who, have = p && (p.st?.dose || p.plan.start), d = x?.doses || have || ['', '', '', ''];
     const l = x ? { ...p?.plan, drug: [0, 1].map(i => x.drug[i] || p?.plan.drug[i]), mode: p?.plan.mode || (x.doses && !x.drug[1] ? 'basic' : 'corr') } : p?.plan;
-    // ticked for the doctor only when the other tool gives the reason, and the reason is shown beside it
-    const why = !p && w ? [w.age >= R.link.older && `age ${w.age}`, w.egfr && w.egfr < R.link.egfr && `eGFR ${w.egfr}`, w.lows && 'recent lows'].filter(Boolean).join(', ') : '';
-    const F = (id, lab, v, x = '') => `<label for="${id}">${lab}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`, S = (id, lab, o, v) => `<label for="${id}">${lab}<select id="${id}">${o.map(([a, b]) => `<option value="${a}" ${a === v ? 'selected' : ''}>${b}</option>`).join('')}</select></label>`;
-    return `<section class="det"><h2>${p ? 'Edit patient' : 'Add a patient'}</h2>${x ? vInc(x, p, have) : ''}<div class="g2">${F('f_n', 'Full name (three parts)', p?.m.n || w?.n || '', 'dir="auto"')}${F('f_id', 'National ID', p?.m.id || w?.id || '', 'inputmode="numeric" maxlength="10"')}</div>
+    // a new patient from the other tool: the choices are suggested from the data, and the reason is written under each one (see auto below)
+    const why = !p && w ? Rule.suggest(w, [0, 0, 0, 0]).risk.join(', ') : '', Y = id => (!p && w ? `<small class="why" id="y_${id}"></small>` : '');
+    const F = (id, lab, v, x = '') => `<label for="${id}">${lab}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`, S = (id, lab, o, v) => `<label for="${id}">${lab}<select id="${id}">${o.map(([a, b]) => `<option value="${a}" ${a === v ? 'selected' : ''}>${b}</option>`).join('')}</select>${Y(id)}</label>`;
+    return `<section class="det"><h2>${p ? 'Edit patient' : 'Add a patient'}</h2>${x ? vInc(x, p, have) : ''}<div class="g2">${F('f_n', 'Name', p?.m.n || w?.n || '', 'dir="auto"')}${F('f_id', 'National ID', p?.m.id || w?.id || '', 'inputmode="numeric" maxlength="10"')}</div>
       <h3>Current doses, units</h3><div class="g4">${[1, 2, 3, 0].map(i => F('f_d' + i, DOC.ins[i], d[i], 'inputmode="numeric" maxlength="3"')).join('')}</div>
       <div class="g2">${S('f_r', 'Meal insulin', DOC.meal.map(x => [x, x]), l?.drug[1])}${S('f_b', 'Bedtime insulin', DOC.basal.map(x => [x, x]), l?.drug[0])}
       ${S('f_m', 'Plan type', [['corr', 'Before meals, with correction'], ['basic', 'Fasting and 2 h after meals']], l?.mode)}${S('f_mx', 'Dose increases allowed in one week', [['3', 'Up to 3'], ['2', 'Up to 2'], ['1', 'One only']], String(l?.max || 3))}${S('f_pc', 'Pace after a low', [['care', 'Careful: waits a week after two lows, ignores one-off snacks'], ['fast', 'Faster: only the week of the low']], l?.pace === 'fast' ? 'fast' : 'care')}${F('f_w', 'Weight, kg', p?.m.w || w?.kg || '', 'inputmode="numeric" maxlength="3"')}${F('f_cap', 'Absolute maximum, total units a day', l?.cap || '', 'inputmode="numeric" maxlength="3"')}${S('f_lv', 'Correction, units per 50 above target', [['', 'Use the suggestion'], ...R.levels.map(x => [String(x[1]), String(x[1])])], l?.lv ? String(l.lv) : '')}</div>
-      <label class="ck"><input type="checkbox" id="f_a" ${p?.m.a === false ? '' : 'checked'}> Takes the prescribed doses regularly</label><label class="ck"><input type="checkbox" id="f_x" ${p?.m.x || why ? 'checked' : ''}> Older or frail, eGFR under 45, or recent lows${why ? ` <b>(ticked from ${esc(x.from)}: ${esc(why)})</b>` : ''}</label><p id="f_s" class="hint"></p>
+      <label class="ck"><input type="checkbox" id="f_a" ${p?.m.a === false || (!p && w?.missed) ? '' : 'checked'}> Takes the prescribed doses regularly${!p && w?.missed ? ` <b>(${esc(x.from)}: missed doses)</b>` : ''}</label><label class="ck"><input type="checkbox" id="f_x" ${p?.m.x || why ? 'checked' : ''}> Older or frail, eGFR under 45, or recent lows${why ? ` <b>(ticked from ${esc(x.from)}: ${esc(why)})</b>` : ''}</label><p id="f_s" class="hint"></p>
       <label for="f_t">Your words to the patient (optional, Arabic)<textarea id="f_t" rows="2" dir="rtl">${esc(l?.note || '')}</textarea></label>
       <label class="ck"><input type="checkbox" id="f_pn" ${p && l.pin === '' ? '' : 'checked'}> Ask the patient for the last 4 digits of the national ID when the link is opened on a new phone.</label>
       <label class="ck"><input type="checkbox" id="f_cf" ${p && l.confirm === false ? '' : 'checked'}> Every dose change waits for my approval. Leave it on until this patient's suggestions have matched your own decisions for a few weeks.</label>
@@ -172,9 +172,20 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
       ${p ? `<p>In Mawzoon now: <b>${doseLine(have)}</b> (${esc(p.plan.drug.join(', '))})<br>From ${esc(x.from)}: <b>${doseLine(x.doses)}</b> (${esc(x.drug.filter(Boolean).join(', '))})</p><p>${JSON.stringify(have) === JSON.stringify(x.doses) ? 'Only the insulin is different, the units are the same. Save sends the new name to the patient.' : 'Mawzoon may have changed the doses since that plan was written. To send the doses below to the patient, tick "Start again from these doses". To keep the present ones, press Cancel.'}</p>` : ''}
       ${lines.map(t => `<p class="hint">${esc(t)}</p>`).join('')}</div>`;
   }
+  // the suggested choices follow the doses and the weight while they are typed. A choice the doctor touched is never moved again
+  const AUTO = ['f_m', 'f_mx', 'f_pc', 'f_lv'];
+  function auto(g) {
+    if (form.p || !form.inc) return; const own = form.own || new Set(), d = [0, 1, 2, 3].map(i => +digits(g('f_d' + i).value) || 0), w = { ...form.inc.who, missed: !g('f_a').checked };
+    const s = Rule.suggest(w, d, +digits(g('f_w').value) || 0), meals = d[1] + d[2] + d[3] > 0, mode = own.has('f_lv') && g('f_lv').value && meals ? 'corr' : s.mode;
+    for (const [k, v] of [['f_pc', s.pace], ['f_mx', String(s.max)], ['f_m', mode]]) if (!own.has(k)) g(k).value = v;
+    const say = (k, t) => { g('y_' + k).textContent = t; };
+    say('f_pc', `Suggested: ${s.pace === 'fast' ? 'faster' : 'careful'}. ${[s.why.length ? `Because: ${s.why.join(', ')}.` : '', s.blank.length ? `Not recorded: ${s.blank.join(', ')}.` : ''].filter(Boolean).join(' ')}`);
+    say('f_mx', s.max === 1 ? `Suggested: one only. Because: ${s.risk.join(', ')}.` : `Suggested: up to ${s.max}, with the ${s.pace === 'fast' ? 'faster' : 'careful'} pace.`);
+    say('f_m', !d.some(Boolean) ? '' : s.mode === 'corr' ? 'Suggested: with correction, because there is meal insulin.' : `Suggested: without correction, because ${meals ? 'the daily total is too small for a correction step' : 'there is no meal insulin'}.`);
+  }
   // the suggested correction, redrawn as the doses, weight and adherence are typed
   function hint() {
-    const g = i => root.querySelector('#' + i), e = g('f_s'); if (!e) return; const d = [0, 1, 2, 3].map(i => +digits(g('f_d' + i).value) || 0), t = d.reduce((a, b) => a + b, 0), kg = +digits(g('f_w').value) || 0;
+    const g = i => root.querySelector('#' + i), e = g('f_s'); if (!e) return; auto(g); const d = [0, 1, 2, 3].map(i => +digits(g('f_d' + i).value) || 0), t = d.reduce((a, b) => a + b, 0), kg = +digits(g('f_w').value) || 0;
     if (g('f_m').value !== 'corr' || !t) { e.textContent = ''; return; } const s = Rule.level(d, kg, g('f_a').checked, g('f_x').checked), use = +g('f_lv').value || s;
     e.textContent = `${s ? `Suggested: ${s} per 50.` : 'No correction suggested.'} Total ${t} units a day${kg ? `, ${(t / kg).toFixed(2)} units/kg` : ''}.${kg ? '' : ' Add the weight for a closer figure.'}${g('f_a').checked ? '' : ' Never above 1, because the doses are not taken regularly.'}${(c => (c < Infinity ? ` Ceiling ${c} units a day.` : ' No ceiling: add the weight or write a maximum.'))(Rule.capTDD({ cap: +digits(g('f_cap').value) || 0, kg }))}${use ? ` Units to add: 151-200: ${Rule.units(use, 0)}, 201-250: ${Rule.units(use, 1)}, 251-300: ${Rule.units(use, 2)}, over 300: ${Rule.units(use, 3)} and stop there.` : ''}`;
   }
@@ -224,6 +235,6 @@ function mountDoctor(root, { api, base, now = Date.now, preview = false, onPhone
     if (bk.salt !== salt0) { bk = null; err = 'This backup was made with another passphrase. Open it with Restore on the lock screen of an empty database.'; return draw(); }
     err = ''; try { await act.restore(); } catch (x) { err = 'Not restored: ' + x.message; draw(); }
   });
-  root.addEventListener('input', e => { if (e.target.id === 'dq') { q = e.target.value; page = 0; draw(); } else if (form) hint(); });
+  root.addEventListener('input', e => { if (e.target.id === 'dq') { q = e.target.value; page = 0; draw(); } else if (form) { if (AUTO.includes(e.target.id)) (form.own ||= new Set()).add(e.target.id); hint(); } });
   draw(); if (!preview) Link.listen(arrived); return { login, draw, arrived, refresh, act, P, status, inT, write, get since() { return since; } };
 }
