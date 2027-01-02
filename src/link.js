@@ -30,7 +30,7 @@ const Link = {
     if (!Number.isInteger(x.v) || x.v < 1) return { err: 'The plan arrived without a version number. Nothing was filled in.' };
     if (x.v > Link.V) return { err: 'The link tool is newer than this page. Reload the page and send again. Nothing was filled in.' };
     const p = x.patient && typeof x.patient === 'object' ? x.patient : {}, num = (v, a, b) => (typeof v === 'number' && v >= a && v <= b ? v : 0);
-    const id = /^[12]\d{9}$/.test(S(p.id)) ? S(p.id) : '', who = { n: S(p.name), id, file: S(p.file, 40), kg: Math.round(num(p.kg, 20, 300)), age: num(p.age, 1, 120), type: S(p.type, 30), egfr: num(p.egfr, 1, 200), lows: p.lows === true, unaware: p.unaware === true };
+    const id = /^[12]\d{9}$/.test(S(p.id)) ? S(p.id) : '', who = { n: S(p.name), id, file: S(p.file, 40), kg: Math.round(num(p.kg, 20, 300)), age: num(p.age, 1, 120), type: S(p.type, 30), egfr: num(p.egfr, 1, 200), lows: p.lows === true, unaware: p.unaware === true, a1c: num(p.a1c, 4, 20), hypo: ['none', 'rare', 'often'].includes(p.hypo) ? p.hypo : '', missed: p.missed === true };
     if (!who.n && !id && !who.file) return { err: 'The plan arrived without a patient. Nothing was filled in.' };
     const line = (T, q) => { const k = S(q && q.code, 20), d = S(q && q.detail, 160); return Object.hasOwn(T, k) ? T[k] + (d ? (/\.$/.test(T[k]) ? ' ' : ': ') + d : '') : ''; };
     const list = v => (Array.isArray(v) ? v.slice(0, 12) : []);
